@@ -6,18 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c14">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Private administration dashboard for The Parlor Council.">
   <title>Council Control Room | The Parlor</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     :root {
       --bg: #0c0c14;
       --surface: #151625;
-      --surface2: #1d1b30;
       --purple: #a755f7;
       --light: #c48cff;
       --text: #f8f4ef;
@@ -27,13 +27,9 @@
       --green: #a1e5b7;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -47,17 +43,13 @@
       font-family: Cinzel, Georgia, serif;
     }
 
-    a {
-      color: var(--light);
-    }
+    a { color: var(--light); }
 
-    button, input, textarea {
+    button, input, textarea, select {
       font: inherit;
     }
 
-    button {
-      cursor: pointer;
-    }
+    button { cursor: pointer; }
 
     button:disabled {
       opacity: .5;
@@ -74,13 +66,7 @@
       margin: auto;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    /* ============================
-       NAVIGATION
-    ============================ */
+    .hidden { display: none !important; }
 
     header {
       border-bottom: 1px solid var(--border);
@@ -104,9 +90,7 @@
       font-size: 1rem;
     }
 
-    .brand span {
-      color: var(--light);
-    }
+    .brand span { color: var(--light); }
 
     .nav-right {
       display: flex;
@@ -120,10 +104,6 @@
       font-size: .85rem;
     }
 
-    /* ============================
-       HERO
-    ============================ */
-
     .hero {
       text-align: center;
       padding: 72px 0 42px;
@@ -134,22 +114,21 @@
       );
     }
 
-    .eyebrow {
+    .eyebrow, .section-label {
       font-size: .75rem;
       font-weight: 800;
-      letter-spacing: .16em;
+      letter-spacing: .13em;
       color: var(--light);
       text-transform: uppercase;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-size: clamp(2rem,5vw,3.5rem);
       line-height: 1.2;
       margin: 16px 0;
     }
 
-    h1 span,
-    h2 span {
+    h1 span, h2 span {
       color: var(--light);
     }
 
@@ -160,10 +139,6 @@
       color: var(--muted);
       margin: 0;
     }
-
-    /* ============================
-       GENERAL CARDS
-    ============================ */
 
     .card {
       background: var(--surface);
@@ -191,7 +166,8 @@
     }
 
     input:not([type="checkbox"]),
-    textarea {
+    textarea,
+    select {
       width: 100%;
       background: var(--bg);
       color: var(--text);
@@ -204,10 +180,6 @@
       min-height: 90px;
       resize: vertical;
     }
-
-    /* ============================
-       BUTTONS
-    ============================ */
 
     .btn {
       display: inline-flex;
@@ -238,10 +210,6 @@
       font-size: .8rem;
     }
 
-    /* ============================
-       LOGIN
-    ============================ */
-
     .login-card {
       max-width: 470px;
       margin: 0 auto 80px;
@@ -255,21 +223,12 @@
       font-size: .9rem;
     }
 
-    .message.error {
-      color: var(--danger);
-    }
-
-    .message.success {
-      color: var(--green);
-    }
-
-    /* ============================
-       DASHBOARD STATISTICS
-    ============================ */
+    .message.error { color: var(--danger); }
+    .message.success { color: var(--green); }
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3,1fr);
       gap: 16px;
       margin-bottom: 26px;
     }
@@ -293,28 +252,13 @@
       color: var(--muted);
     }
 
-    /* ============================
-       POLL CREATOR
-    ============================ */
-
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
     }
 
-    .section-label {
-      color: var(--light);
-      font-size: .75rem;
-      text-transform: uppercase;
-      font-weight: 800;
-      letter-spacing: .12em;
-    }
-
-    .idea-toolbar {
-      margin-top: 22px;
-      margin-bottom: 14px;
-    }
+    .idea-toolbar { margin: 22px 0 14px; }
 
     .idea-list {
       max-height: 430px;
@@ -331,11 +275,10 @@
       padding: 14px 16px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
+      margin: 0;
     }
 
-    .idea-row:last-child {
-      border-bottom: 0;
-    }
+    .idea-row:last-child { border-bottom: 0; }
 
     .idea-row:hover {
       background: rgba(167,85,247,.07);
@@ -350,6 +293,7 @@
       min-width: 0;
       overflow-wrap: anywhere;
       font-size: .9rem;
+      font-weight: 400;
     }
 
     .idea-id {
@@ -365,10 +309,6 @@
       font-size: .85rem;
       margin-top: 10px;
     }
-
-    /* ============================
-       POLL MANAGEMENT
-    ============================ */
 
     .poll-list {
       display: grid;
@@ -418,13 +358,7 @@
       font-weight: 700;
     }
 
-    /* ============================
-       VOTING RESULTS
-    ============================ */
-
-    .result-option {
-      margin: 18px 0;
-    }
+    .result-option { margin: 18px 0; }
 
     .result-heading {
       display: flex;
@@ -456,7 +390,6 @@
 
     .result-fill {
       height: 100%;
-      width: 0;
       background: var(--purple);
       border-radius: inherit;
     }
@@ -480,9 +413,31 @@
       padding: 26px 15px;
     }
 
-    /* ============================
-       FOOTER
-    ============================ */
+    .decision-card {
+      border-color: rgba(196,140,255,.27);
+    }
+
+    .decision-summary {
+      margin: 12px 0 18px;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .winner-name {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .decision-card form {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 17px;
+    }
+
+    .decision-label {
+      font-size: .82rem;
+      color: var(--muted);
+    }
 
     footer {
       text-align: center;
@@ -493,94 +448,49 @@
       margin-top: 60px;
     }
 
-    /* ============================
-       RESPONSIVE
-    ============================ */
-
-    @media (max-width: 750px) {
-      .stats {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-
-      .card {
-        padding: 20px;
-      }
+    @media(max-width:750px) {
+      .two-col { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
     }
 
-    @media (max-width: 500px) {
-      .stats {
-        gap: 7px;
-      }
-
-      .stat {
-        padding: 13px 6px;
-      }
-
-      .stat strong {
-        font-size: 1.5rem;
-      }
-
-      .stat span {
-        font-size: .68rem;
-      }
-
-      .result-heading {
-        flex-wrap: wrap;
-      }
+    @media(max-width:500px) {
+      .stats { gap: 7px; }
+      .stat { padding: 13px 6px; }
+      .stat strong { font-size: 1.5rem; }
+      .stat span { font-size: .68rem; }
+      .result-heading { flex-wrap: wrap; }
     }
   </style>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
-
-  <!-- ============================
-       HEADER
-  ============================ -->
-
   <header>
     <nav class="container nav">
-
       <a class="brand"
          href="https://klawdiatv.github.io/The-Parlor-Council/">
         THE <span>PARLOR</span> COUNCIL
       </a>
 
       <div class="nav-right">
-
         <a href="https://klawdiatv.github.io/The-Parlor-Council/">
           Back to The Council
         </a>
-
         <button id="signOutBtn"
-                class="btn btn-small btn-outline hidden"
-                type="button">
+                type="button"
+                class="btn btn-small btn-outline hidden">
           Sign Out
         </button>
-
       </div>
     </nav>
   </header>
 
   <main>
-
-    <!-- ============================
-         HERO
-    ============================ -->
-
     <section class="hero container">
       <div class="eyebrow">
         Private Council Administration
       </div>
 
-      <h1>
-        COUNCIL <span>CONTROL ROOM</span>
-      </h1>
+      <h1>COUNCIL <span>CONTROL ROOM</span></h1>
 
       <p class="subtitle">
         Your community's ideas. Your questionable decisions.
@@ -589,9 +499,7 @@
 
     <div class="container">
 
-      <!-- ============================
-           LOGIN
-      ============================ -->
+      <!-- LOGIN -->
 
       <section id="loginSection" class="card login-card">
         <h2>Admin Login</h2>
@@ -601,7 +509,6 @@
         </p>
 
         <form id="loginForm">
-
           <label for="email">Email</label>
           <input id="email"
                  type="email"
@@ -621,7 +528,6 @@
               Sign In
             </button>
           </div>
-
         </form>
 
         <div id="loginMessage"
@@ -629,16 +535,11 @@
              role="status"></div>
       </section>
 
-      <!-- ============================
-           DASHBOARD
-      ============================ -->
+      <!-- ADMIN DASHBOARD -->
 
       <div id="dashboard" class="hidden">
 
-        <!-- STATS -->
-
         <div class="stats">
-
           <div class="stat">
             <strong id="totalIdeas">0</strong>
             <span>Community Ideas</span>
@@ -653,34 +554,22 @@
             <strong id="totalPolls">0</strong>
             <span>Total Polls</span>
           </div>
-
         </div>
 
-        <!-- ============================
-             CREATE NEW POLL
-        ============================ -->
+        <!-- 01 / POLL CREATOR -->
 
         <section class="card">
-
-          <div class="section-label">
-            01 / Poll Creator
-          </div>
-
-          <h2>
-            Create a <span>New Vote</span>
-          </h2>
+          <div class="section-label">01 / Poll Creator</div>
+          <h2>Create a <span>New Vote</span></h2>
 
           <p class="muted">
             Choose at least two community ideas, set the
-            voting dates, and save a draft. You can publish
-            the poll when you're ready.
+            voting dates, and save a draft. Publish it
+            when you're ready.
           </p>
 
           <form id="pollForm">
-
-            <label for="pollTitle">
-              Poll Title
-            </label>
+            <label for="pollTitle">Poll Title</label>
 
             <input id="pollTitle"
                    maxlength="150"
@@ -696,7 +585,6 @@
                       placeholder="What are we voting on?"></textarea>
 
             <div class="two-col">
-
               <div>
                 <label for="pollStart">
                   Voting Starts (Romania time)
@@ -716,11 +604,9 @@
                        type="datetime-local"
                        required>
               </div>
-
             </div>
 
             <div class="idea-toolbar">
-
               <label for="ideaSearch">
                 Select Community Ideas
               </label>
@@ -728,7 +614,6 @@
               <input id="ideaSearch"
                      type="search"
                      placeholder="Search idea text or #001...">
-
             </div>
 
             <div id="ideaList" class="idea-list">
@@ -746,73 +631,51 @@
                     type="submit">
               Save Poll as Draft
             </button>
-
           </form>
 
           <div id="createMessage"
                class="message"
                role="status"></div>
-
         </section>
 
-        <!-- ============================
-             POLL MANAGEMENT
-        ============================ -->
+        <!-- 02 / POLL MANAGEMENT -->
 
         <section class="card">
-
-          <div class="section-label">
-            02 / Poll Management
-          </div>
-
-          <h2>
-            Manage <span>Polls</span>
-          </h2>
+          <div class="section-label">02 / Poll Management</div>
+          <h2>Manage <span>Polls</span></h2>
 
           <p class="muted">
-            Review saved drafts, publish polls, and close
-            voting when necessary. Published poll choices
-            should remain unchanged.
+            Review drafts, publish polls, and stop voting
+            if needed. Published questions and options
+            are locked by the database.
           </p>
 
           <button id="refreshBtn"
                   class="btn btn-small btn-outline"
                   type="button">
-            Refresh Polls
+            Refresh Dashboard
           </button>
 
           <div id="pollList"
                class="poll-list"
                style="margin-top:20px">
-            <p class="muted">
-              Loading polls...
-            </p>
+            <p class="muted">Loading polls...</p>
           </div>
 
           <div id="pollMessage"
                class="message"
                role="status"></div>
-
         </section>
 
-        <!-- ============================
-             VOTING RESULTS
-        ============================ -->
+        <!-- 03 / VOTING RESULTS -->
 
         <section class="card">
-
-          <div class="section-label">
-            03 / Results
-          </div>
-
-          <h2>
-            Voting <span>Results</span>
-          </h2>
+          <div class="section-label">03 / Results</div>
+          <h2>Voting <span>Results</span></h2>
 
           <p class="muted">
-            Follow community voting results, see which
-            ideas are leading, and review completed polls.
-            Individual voter information remains private.
+            See vote totals and leading ideas.
+            Voter identifiers are never displayed.
           </p>
 
           <div id="resultsList" class="poll-list">
@@ -824,37 +687,51 @@
           <div id="resultsMessage"
                class="message"
                role="status"></div>
+        </section>
 
+        <!-- 04 / COUNCIL DECISIONS -->
+
+        <section class="card">
+          <div class="section-label">
+            04 / Council Decisions
+          </div>
+
+          <h2>
+            Decisions <span>&amp; History</span>
+          </h2>
+
+          <p class="muted">
+            When a published poll closes, its results
+            appear here. Update the challenge's progress,
+            add notes, and link a Twitch VOD or YouTube video.
+            No winner is declared if a poll receives zero votes.
+          </p>
+
+          <div id="decisionsList" class="poll-list">
+            <p class="muted">
+              Loading completed decisions...
+            </p>
+          </div>
+
+          <div id="decisionsMessage"
+               class="message"
+               role="status"></div>
         </section>
 
       </div>
     </div>
-
   </main>
-
-  <!-- ============================
-       FOOTER
-  ============================ -->
 
   <footer>
     The Parlor Council · Private Admin Panel · KlawdiaTV
   </footer>
 
-  <!-- ============================
-       JAVASCRIPT
-  ============================ -->
-
   <script>
-
-    /* ============================
-       SUPABASE CONFIGURATION
-    ============================ */
+    // PUBLIC browser configuration.
+    // Never include a service-role key here.
 
     const SUPABASE_URL =
       "https://smuffthpcduletehvmis.supabase.co";
-
-    // Public publishable key only.
-    // Never place a service-role key here.
 
     const SUPABASE_KEY =
       "sb_publishable_px25_MjF01LvE8L-eqOG6Q_7iVFnv_2";
@@ -865,6 +742,7 @@
     );
 
     const $ = id => document.getElementById(id);
+    const PAGE_SIZE = 500;
 
     let ideas = [];
     let polls = [];
@@ -872,50 +750,66 @@
     let selectedIdeaIds = new Set();
     let authorized = false;
 
-    const PAGE_SIZE = 500;
+    // ========================================
+    // HELPERS
+    // ========================================
 
-    /* ============================
-       HELPERS
-    ============================ */
-
-    function displayMessage(id, text, type = "") {
-      const element = $(id);
-      element.textContent = text;
-      element.className = "message " + type;
+    function message(id, text, type = "") {
+      $(id).textContent = text;
+      $(id).className = "message " + type;
     }
 
-    function formatIdeaId(id) {
+    function ideaLabel(id) {
       return "IDEA #" + String(id).padStart(3, "0");
     }
 
-    function setLoggedOut(message = "") {
+    function text(tag, value, className = "") {
+      const el = document.createElement(tag);
+      el.textContent = value;
+
+      if (className) {
+        el.className = className;
+      }
+
+      return el;
+    }
+
+    function empty(container, words) {
+      container.replaceChildren(
+        text("p", words, "result-empty")
+      );
+    }
+
+    function dateRomania(value) {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Bucharest",
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(new Date(value));
+    }
+
+    // ========================================
+    // LOGIN / AUTHORIZATION
+    // ========================================
+
+    function logoutUI(note = "") {
       authorized = false;
 
       $("dashboard").classList.add("hidden");
       $("signOutBtn").classList.add("hidden");
       $("loginSection").classList.remove("hidden");
 
-      displayMessage("loginMessage", message);
+      message("loginMessage", note);
     }
-
-    function setLoggedIn() {
-      authorized = true;
-
-      $("loginSection").classList.add("hidden");
-      $("dashboard").classList.remove("hidden");
-      $("signOutBtn").classList.remove("hidden");
-    }
-
-    /* ============================
-       VERIFY ADMIN ACCOUNT
-    ============================ */
 
     async function checkAdmin() {
-      const { data: userData, error: userError } =
-        await db.auth.getUser();
+      const {
+        data: userData,
+        error: userError
+      } = await db.auth.getUser();
 
       if (userError || !userData.user) {
-        setLoggedOut();
+        logoutUI();
         return;
       }
 
@@ -926,19 +820,20 @@
         .maybeSingle();
 
       if (error || !data) {
-        setLoggedOut(
+        logoutUI(
           "This account is not authorized to manage the Council."
         );
         return;
       }
 
-      setLoggedIn();
+      authorized = true;
+
+      $("loginSection").classList.add("hidden");
+      $("dashboard").classList.remove("hidden");
+      $("signOutBtn").classList.remove("hidden");
+
       await refreshAll();
     }
-
-    /* ============================
-       LOGIN
-    ============================ */
 
     $("loginForm").addEventListener(
       "submit",
@@ -946,11 +841,7 @@
         event.preventDefault();
 
         $("loginBtn").disabled = true;
-
-        displayMessage(
-          "loginMessage",
-          "Signing in..."
-        );
+        message("loginMessage", "Signing in...");
 
         try {
           const { error } =
@@ -962,11 +853,10 @@
           if (error) throw error;
 
           $("password").value = "";
-
           await checkAdmin();
 
         } catch (error) {
-          displayMessage(
+          message(
             "loginMessage",
             error.message || "Sign in failed.",
             "error"
@@ -976,10 +866,6 @@
         }
       }
     );
-
-    /* ============================
-       SIGN OUT
-    ============================ */
 
     $("signOutBtn").addEventListener(
       "click",
@@ -991,52 +877,38 @@
         pollOptions = [];
         selectedIdeaIds.clear();
 
-        setLoggedOut("You have signed out.");
+        logoutUI("You have signed out.");
       }
     );
 
-    /* ============================
-       LOAD ALL IDEAS
-    ============================ */
+    // ========================================
+    // LOAD COMMUNITY IDEAS
+    // ========================================
 
     async function loadIdeas() {
-      const results = [];
-      let from = 0;
+      const all = [];
 
-      while (true) {
+      for (let from = 0;; from += PAGE_SIZE) {
         const { data, error } = await db
           .from("council_ideas")
           .select("id, idea, created_at")
-          .order("id", {
-            ascending: false
-          })
-          .range(
-            from,
-            from + PAGE_SIZE - 1
-          );
+          .order("id", { ascending: false })
+          .range(from, from + PAGE_SIZE - 1);
 
         if (error) throw error;
 
-        results.push(...(data || []));
+        all.push(...(data || []));
 
         if (!data || data.length < PAGE_SIZE) {
           break;
         }
-
-        from += PAGE_SIZE;
       }
 
-      ideas = results;
-
-      $("totalIdeas").textContent =
-        ideas.length;
+      ideas = all;
+      $("totalIdeas").textContent = ideas.length;
 
       renderIdeas();
     }
-
-    /* ============================
-       SEARCHABLE IDEA SELECTION
-    ============================ */
 
     function renderIdeas() {
       const list = $("ideaList");
@@ -1048,90 +920,52 @@
         .toLowerCase()
         .replace(/^#/, "");
 
-      const filtered = ideas.filter(item => {
-        const id = String(item.id);
+      const matches = ideas.filter(i =>
+        !query ||
+        i.idea.toLowerCase().includes(query) ||
+        String(i.id).includes(query) ||
+        ideaLabel(i.id).toLowerCase().includes(query)
+      );
 
-        const label =
-          formatIdeaId(item.id).toLowerCase();
-
-        return (
-          !query ||
-          item.idea.toLowerCase().includes(query) ||
-          id.includes(query) ||
-          label.includes(query)
+      if (!matches.length) {
+        list.appendChild(
+          text(
+            "p",
+            ideas.length
+              ? "No ideas match your search."
+              : "No ideas yet. The official board opens in January 2027.",
+            "result-empty"
+          )
         );
-      });
-
-      if (!filtered.length) {
-        const empty =
-          document.createElement("p");
-
-        empty.className = "muted";
-        empty.style.padding = "18px";
-
-        empty.textContent = ideas.length
-          ? "No ideas match your search."
-          : "No ideas yet. The official board opens in January 2027.";
-
-        list.appendChild(empty);
       }
 
-      for (const item of filtered) {
-        const row =
-          document.createElement("label");
-
+      for (const idea of matches) {
+        const row = document.createElement("label");
         row.className = "idea-row";
 
-        const checkbox =
-          document.createElement("input");
-
+        const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
+        checkbox.checked = selectedIdeaIds.has(idea.id);
 
-        checkbox.checked =
-          selectedIdeaIds.has(item.id);
-
-        checkbox.addEventListener(
-          "change",
-          () => {
-            if (checkbox.checked) {
-              selectedIdeaIds.add(item.id);
-            } else {
-              selectedIdeaIds.delete(item.id);
-            }
-
-            updateSelectedCount();
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) {
+            selectedIdeaIds.add(idea.id);
+          } else {
+            selectedIdeaIds.delete(idea.id);
           }
-        );
 
-        const content =
-          document.createElement("span");
+          updateSelectedCount();
+        });
 
+        const content = document.createElement("span");
         content.className = "idea-content";
 
-        const number =
-          document.createElement("span");
-
-        number.className = "idea-id";
-
-        number.textContent =
-          formatIdeaId(item.id);
-
-        const description =
-          document.createElement("span");
-
-        description.textContent =
-          item.idea;
-
         content.append(
-          number,
-          description
+          text("span", ideaLabel(idea.id), "idea-id"),
+          text("span", idea.idea)
         );
 
-        row.append(
-          checkbox,
-          content
-        );
-
+        row.append(checkbox, content);
         list.appendChild(row);
       }
 
@@ -1139,14 +973,12 @@
     }
 
     function updateSelectedCount() {
-      const count = selectedIdeaIds.size;
+      const n = selectedIdeaIds.size;
 
       $("selectedCount").textContent =
-        count + (
-          count === 1
-            ? " idea selected"
-            : " ideas selected"
-        );
+        n + (n === 1
+          ? " idea selected"
+          : " ideas selected");
     }
 
     $("ideaSearch").addEventListener(
@@ -1154,9 +986,9 @@
       renderIdeas
     );
 
-    /* ============================
-       ROMANIAN DATE CONVERSION
-    ============================ */
+    // ========================================
+    // ROMANIAN DATE CONVERSION
+    // ========================================
 
     function romanianDateToISO(value) {
       if (!value) {
@@ -1165,118 +997,64 @@
         );
       }
 
-      const [datePart, timePart] =
-        value.split("T");
+      const [datePart, timePart] = value.split("T");
+      const [y, m, d] = datePart.split("-").map(Number);
+      const [h, min] = timePart.split(":").map(Number);
 
-      const [year, month, day] =
-        datePart.split("-").map(Number);
-
-      const [hour, minute] =
-        timePart.split(":").map(Number);
-
-      if (
-        !year || !month || !day ||
-        !Number.isInteger(hour) ||
-        !Number.isInteger(minute)
-      ) {
+      if (![y, m, d, h, min].every(Number.isInteger)) {
         throw new Error("Invalid voting date.");
       }
 
-      const desired = Date.UTC(
-        year,
-        month - 1,
-        day,
-        hour,
-        minute
-      );
+      const target = Date.UTC(y, m - 1, d, h, min);
 
-      const formatter =
-        new Intl.DateTimeFormat(
-          "en-GB",
-          {
-            timeZone: "Europe/Bucharest",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit",
-            hourCycle: "h23"
-          }
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Bucharest",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      });
+
+      function wallClock(ms) {
+        const parts = fmt.formatToParts(new Date(ms));
+
+        const n = type => Number(
+          parts.find(p => p.type === type).value
         );
 
-      let result = desired;
-
-      for (let attempt = 0; attempt < 4; attempt++) {
-        const parts = formatter.formatToParts(
-          new Date(result)
+        return Date.UTC(
+          n("year"),
+          n("month") - 1,
+          n("day"),
+          n("hour"),
+          n("minute")
         );
-
-        const read = type => Number(
-          parts.find(
-            part => part.type === type
-          ).value
-        );
-
-        const displayed = Date.UTC(
-          read("year"),
-          read("month") - 1,
-          read("day"),
-          read("hour"),
-          read("minute")
-        );
-
-        const correction =
-          desired - displayed;
-
-        if (correction === 0) {
-          break;
-        }
-
-        result += correction;
       }
 
-      const finalParts =
-        formatter.formatToParts(
-          new Date(result)
-        );
+      let instant = target;
 
-      const readFinal = type => Number(
-        finalParts.find(
-          part => part.type === type
-        ).value
-      );
+      for (let k = 0; k < 4; k++) {
+        const difference = target - wallClock(instant);
 
-      const finalLocal = Date.UTC(
-        readFinal("year"),
-        readFinal("month") - 1,
-        readFinal("day"),
-        readFinal("hour"),
-        readFinal("minute")
-      );
+        if (!difference) break;
 
-      if (finalLocal !== desired) {
+        instant += difference;
+      }
+
+      if (wallClock(instant) !== target) {
         throw new Error(
           "This local time is invalid due to a clock change."
         );
       }
 
-      return new Date(result).toISOString();
+      return new Date(instant).toISOString();
     }
 
-    function formatDate(value) {
-      return new Intl.DateTimeFormat(
-        "en-GB",
-        {
-          timeZone: "Europe/Bucharest",
-          dateStyle: "medium",
-          timeStyle: "short"
-        }
-      ).format(new Date(value));
-    }
-
-    /* ============================
-       CREATE DRAFT POLL
-    ============================ */
+    // ========================================
+    // CREATE DRAFT POLL
+    // ========================================
 
     $("pollForm").addEventListener(
       "submit",
@@ -1286,7 +1064,7 @@
         if (!authorized) return;
 
         if (selectedIdeaIds.size < 2) {
-          displayMessage(
+          message(
             "createMessage",
             "Please select at least two ideas.",
             "error"
@@ -1294,17 +1072,12 @@
           return;
         }
 
-        const title =
-          $("pollTitle").value.trim();
-
+        const title = $("pollTitle").value.trim();
         const description =
           $("pollDescription").value.trim();
 
-        if (
-          !title ||
-          title.length > 150
-        ) {
-          displayMessage(
+        if (!title || title.length > 150) {
+          message(
             "createMessage",
             "Enter a poll title of 1–150 characters.",
             "error"
@@ -1312,8 +1085,7 @@
           return;
         }
 
-        let start;
-        let end;
+        let start, end;
 
         try {
           start = romanianDateToISO(
@@ -1324,7 +1096,7 @@
             $("pollEnd").value
           );
         } catch (error) {
-          displayMessage(
+          message(
             "createMessage",
             error.message,
             "error"
@@ -1332,10 +1104,8 @@
           return;
         }
 
-        if (
-          Date.parse(end) <= Date.parse(start)
-        ) {
-          displayMessage(
+        if (Date.parse(end) <= Date.parse(start)) {
+          message(
             "createMessage",
             "The closing date must be after the start date.",
             "error"
@@ -1345,18 +1115,15 @@
 
         $("createPollBtn").disabled = true;
 
-        displayMessage(
+        message(
           "createMessage",
           "Creating the draft poll..."
         );
 
-        let createdPollId = null;
+        let newId = null;
 
         try {
-          const {
-            data: newPoll,
-            error: pollError
-          } = await db
+          const { data, error } = await db
             .from("council_polls")
             .insert({
               title,
@@ -1368,34 +1135,29 @@
             .select("id")
             .single();
 
-          if (pollError) {
-            throw pollError;
-          }
+          if (error) throw error;
 
-          createdPollId = newPoll.id;
+          newId = data.id;
 
-          const options = Array.from(
-            selectedIdeaIds,
-            ideaId => ({
-              poll_id: createdPollId,
-              idea_id: ideaId
+          const options = [...selectedIdeaIds].map(
+            idea_id => ({
+              poll_id: newId,
+              idea_id
             })
           );
 
-          const { error: optionsError } =
-            await db
-              .from("council_poll_options")
-              .insert(options);
+          const inserted = await db
+            .from("council_poll_options")
+            .insert(options);
 
-          if (optionsError) {
-            throw optionsError;
+          if (inserted.error) {
+            throw inserted.error;
           }
 
           $("pollForm").reset();
-
           selectedIdeaIds.clear();
 
-          displayMessage(
+          message(
             "createMessage",
             "Draft saved successfully. Review it below before publishing.",
             "success"
@@ -1404,131 +1166,107 @@
           await refreshAll();
 
         } catch (error) {
+          if (newId !== null) {
+            const cleanup = await db
+              .from("council_polls")
+              .delete()
+              .eq("id", newId)
+              .eq("published", false);
 
-          if (createdPollId !== null) {
-            const { error: cleanupError } =
-              await db
-                .from("council_polls")
-                .delete()
-                .eq("id", createdPollId)
-                .eq("published", false);
-
-            if (cleanupError) {
+            if (cleanup.error) {
               console.error(
                 "Draft cleanup failed:",
-                cleanupError
+                cleanup.error
               );
             }
           }
 
-          displayMessage(
+          message(
             "createMessage",
-            "Unable to create poll: " +
-            error.message,
+            "Unable to create poll: " + error.message,
             "error"
           );
-
         } finally {
           $("createPollBtn").disabled = false;
         }
       }
     );
 
-    /* ============================
-       LOAD POLLS AND OPTIONS
-    ============================ */
+    // ========================================
+    // LOAD AND MANAGE POLLS
+    // ========================================
 
     async function loadPolls() {
-      const [
-        pollResult,
-        optionResult
-      ] = await Promise.all([
-        db
-          .from("council_polls")
-          .select(
-            "id, title, description, starts_at, ends_at, published, created_at"
-          )
-          .order("created_at", {
-            ascending: false
-          }),
+      async function fetchAll(table, columns) {
+        const all = [];
 
-        db
-          .from("council_poll_options")
-          .select(
-            "id, poll_id, idea_id"
-          )
+        for (let from = 0;; from += PAGE_SIZE) {
+          const { data, error } = await db
+            .from(table)
+            .select(columns)
+            .order("id", { ascending: false })
+            .range(from, from + PAGE_SIZE - 1);
+
+          if (error) throw error;
+
+          all.push(...(data || []));
+
+          if (!data || data.length < PAGE_SIZE) {
+            return all;
+          }
+        }
+      }
+
+      [polls, pollOptions] = await Promise.all([
+        fetchAll(
+          "council_polls",
+          "id,title,description,starts_at,ends_at,published,created_at"
+        ),
+        fetchAll(
+          "council_poll_options",
+          "id,poll_id,idea_id"
+        )
       ]);
-
-      if (pollResult.error) {
-        throw pollResult.error;
-      }
-
-      if (optionResult.error) {
-        throw optionResult.error;
-      }
-
-      polls = pollResult.data || [];
-
-      pollOptions =
-        optionResult.data || [];
 
       const now = Date.now();
 
-      const openCount = polls.filter(
-        poll =>
-          poll.published &&
-          Date.parse(poll.starts_at) <= now &&
-          Date.parse(poll.ends_at) > now
-      ).length;
-
       $("activePolls").textContent =
-        openCount;
+        polls.filter(p =>
+          p.published &&
+          Date.parse(p.starts_at) <= now &&
+          Date.parse(p.ends_at) > now
+        ).length;
 
-      $("totalPolls").textContent =
-        polls.length;
+      $("totalPolls").textContent = polls.length;
 
       renderPolls();
     }
 
-    function getPollState(poll) {
-      if (!poll.published) {
+    function pollState(p) {
+      if (!p.published) {
         return "Draft / Unpublished";
       }
 
-      const now = Date.now();
-
-      if (now < Date.parse(poll.starts_at)) {
+      if (Date.now() < Date.parse(p.starts_at)) {
         return "Scheduled";
       }
 
-      if (now >= Date.parse(poll.ends_at)) {
-        return "Finished";
-      }
-
-      return "Voting Open";
+      return Date.now() >= Date.parse(p.ends_at)
+        ? "Finished"
+        : "Voting Open";
     }
 
-    /* ============================
-       PUBLISH / UNPUBLISH POLL
-    ============================ */
-
-    async function changePublication(
-      poll,
-      publish
-    ) {
+    async function changePublication(poll, publish) {
       if (!authorized) return;
 
       const options = pollOptions.filter(
-        item => item.poll_id === poll.id
+        o => o.poll_id === poll.id
       );
 
-      if (
-        publish &&
-        options.length < 2
-      ) {
-        displayMessage(
+      if (publish && options.length < 2) {
+        message(
           "pollMessage",
-          "A poll needs at least two options before publishing.",
+          "A poll needs two or more ideas.",
           "error"
         );
         return;
@@ -1538,7 +1276,7 @@
         publish &&
         Date.parse(poll.ends_at) <= Date.now()
       ) {
-        displayMessage(
+        message(
           "pollMessage",
           "This poll's closing date has passed.",
           "error"
@@ -1546,145 +1284,113 @@
         return;
       }
 
-      const action = publish
-        ? "publish"
-        : "unpublish";
-
-      if (!window.confirm(
-        `Are you sure you want to ${action} this poll?`
+      if (!confirm(
+        `Are you sure you want to ${publish ? "publish" : "unpublish"} this poll?`
       )) {
         return;
       }
 
-      displayMessage(
-        "pollMessage",
-        "Updating poll..."
-      );
+      message("pollMessage", "Updating poll...");
 
       const { error } = await db
         .from("council_polls")
-        .update({
-          published: publish
-        })
+        .update({ published: publish })
         .eq("id", poll.id);
 
       if (error) {
-        displayMessage(
-          "pollMessage",
-          error.message,
-          "error"
-        );
+        message("pollMessage", error.message, "error");
         return;
       }
 
-      displayMessage(
+      message(
         "pollMessage",
         "Poll updated successfully.",
         "success"
       );
 
-      await loadPolls();
-      await loadResults();
+      await refreshAll();
     }
-
-    /* ============================
-       RENDER POLL MANAGEMENT
-    ============================ */
 
     function renderPolls() {
       const list = $("pollList");
-
       list.replaceChildren();
 
       if (!polls.length) {
-        const empty =
-          document.createElement("p");
-
-        empty.className = "muted";
-
-        empty.textContent =
-          "No polls yet. Create your first draft above.";
-
-        list.appendChild(empty);
+        empty(
+          list,
+          "No polls yet. Create your first draft above."
+        );
         return;
       }
 
       for (const poll of polls) {
-        const card =
-          document.createElement("article");
-
+        const card = document.createElement("article");
         card.className = "poll-card";
 
-        const status =
-          document.createElement("span");
-
-        status.className = "status";
-
-        status.textContent =
-          getPollState(poll);
-
-        const title =
-          document.createElement("h3");
-
-        title.textContent =
-          "POLL #" +
-          String(poll.id).padStart(3, "0") +
-          " — " + poll.title;
-
-        const dates =
-          document.createElement("p");
-
-        dates.className = "poll-meta";
-
-        dates.textContent =
-          formatDate(poll.starts_at) +
-          " → " +
-          formatDate(poll.ends_at);
-
-        const options = pollOptions.filter(
-          item => item.poll_id === poll.id
+        card.append(
+          text("span", pollState(poll), "status"),
+          text(
+            "h3",
+            "POLL #" +
+              String(poll.id).padStart(3, "0") +
+              " — " + poll.title
+          ),
+          text(
+            "p",
+            dateRomania(poll.starts_at) +
+              " → " +
+              dateRomania(poll.ends_at),
+            "poll-meta"
+          )
         );
 
-        const optionList =
-          document.createElement("ul");
+        const options = pollOptions.filter(
+          o => o.poll_id === poll.id
+        );
 
-        optionList.className =
-          "poll-options";
+        const ul = document.createElement("ul");
+        ul.className = "poll-options";
 
-        for (const option of options) {
-          const item =
-            document.createElement("li");
-
+        options.forEach(o => {
           const idea = ideas.find(
-            entry =>
-              entry.id === option.idea_id
+            i => i.id === o.idea_id
           );
 
-          item.textContent = idea
-            ? formatIdeaId(idea.id) +
-              " — " + idea.idea
-            : formatIdeaId(option.idea_id);
+          ul.appendChild(
+            text(
+              "li",
+              ideaLabel(o.idea_id) +
+                (idea ? " — " + idea.idea : "")
+            )
+          );
+        });
 
-          optionList.appendChild(item);
+        card.appendChild(ul);
+
+        const action = document.createElement("div");
+        action.className = "poll-actions";
+
+        const button = text(
+          "button",
+          poll.published
+            ? "Unpublish Poll"
+            : "Publish Poll",
+          "btn btn-small"
+        );
+
+        button.type = "button";
+
+        if (
+          !poll.published &&
+          (
+            options.length < 2 ||
+            Date.parse(poll.ends_at) <= Date.now()
+          )
+        ) {
+          button.disabled = true;
         }
 
-        const actions =
-          document.createElement("div");
-
-        actions.className =
-          "poll-actions";
-
-        const toggle =
-          document.createElement("button");
-
-        toggle.className =
-          "btn btn-small";
-
-        toggle.textContent = poll.published
-          ? "Unpublish Poll"
-          : "Publish Poll";
-
-        toggle.addEventListener(
+        button.addEventListener(
           "click",
           () => changePublication(
             poll,
@@ -1692,287 +1398,477 @@
           )
         );
 
-        if (
-          !poll.published &&
-          (
-            options.length < 2 ||
-            Date.parse(poll.ends_at) <=
-            Date.now()
-          )
-        ) {
-          toggle.disabled = true;
-        }
+        action.appendChild(button);
+        card.appendChild(action);
+        list.appendChild(card);
+      }
+    }
 
-        actions.appendChild(toggle);
+    // ========================================
+    // PRIVATE VOTING RESULTS
+    // ========================================
+
+    async function loadResults() {
+      if (!authorized) return;
+
+      const list = $("resultsList");
+      list.replaceChildren();
+
+      message("resultsMessage", "");
+
+      if (!polls.length) {
+        empty(
+          list,
+          "No polls yet. Voting results will appear here."
+        );
+        return;
+      }
+
+      const { data, error } = await db.rpc(
+        "council_admin_results"
+      );
+
+      if (error) {
+        message(
+          "resultsMessage",
+          "Unable to load results: " + error.message,
+          "error"
+        );
+        return;
+      }
+
+      const rows = data || [];
+
+      for (const poll of polls) {
+        const card = document.createElement("article");
+        card.className = "poll-card";
 
         card.append(
-          status,
-          title,
-          dates,
-          optionList,
-          actions
+          text("span", pollState(poll), "status"),
+          text("h3", poll.title)
+        );
+
+        const options = pollOptions
+          .filter(o => o.poll_id === poll.id)
+          .map(o => ({
+            ...o,
+            name:
+              ideas.find(i => i.id === o.idea_id)?.idea ||
+              "Idea unavailable",
+            votes: Number(
+              rows.find(
+                r =>
+                  r.poll_id === poll.id &&
+                  r.option_id === o.id
+              )?.vote_count || 0
+            )
+          }));
+
+        const total = options.reduce(
+          (sum, o) => sum + o.votes,
+          0
+        );
+
+        const highest = Math.max(
+          0,
+          ...options.map(o => o.votes)
+        );
+
+        const ties = options.filter(
+          o => o.votes === highest
+        ).length > 1;
+
+        for (const option of options) {
+          const pct = total
+            ? option.votes / total * 100
+            : 0;
+
+          const block = document.createElement("div");
+          block.className = "result-option";
+
+          const heading = document.createElement("div");
+          heading.className = "result-heading";
+
+          heading.append(
+            text(
+              "span",
+              ideaLabel(option.idea_id) +
+                " — " +
+                option.name,
+              "result-name"
+            ),
+            text(
+              "span",
+              `${option.votes} votes · ${pct.toFixed(1)}%`,
+              "result-count"
+            )
+          );
+
+          const track = document.createElement("div");
+          track.className = "result-track";
+
+          const fill = document.createElement("div");
+          fill.className = "result-fill";
+          fill.style.width = pct + "%";
+
+          track.appendChild(fill);
+          block.append(heading, track);
+
+          if (
+            poll.published &&
+            Date.now() >= Date.parse(poll.ends_at) &&
+            total &&
+            option.votes === highest
+          ) {
+            block.appendChild(
+              text(
+                "p",
+                ties
+                  ? "Tied for first place"
+                  : "Winning idea",
+                "result-winner"
+              )
+            );
+          }
+
+          card.appendChild(block);
+        }
+
+        card.appendChild(
+          text(
+            "p",
+            `${total} total vote${total === 1 ? "" : "s"}`,
+            "result-total"
+          )
         );
 
         list.appendChild(card);
       }
     }
 
-    /* ============================
-       PRIVATE VOTING RESULTS
-    ============================ */
+    // ========================================
+    // 04 / COUNCIL DECISIONS & HISTORY
+    // ========================================
 
-    async function loadResults() {
+    async function loadDecisions() {
       if (!authorized) return;
 
-      const container =
-        $("resultsList");
+      const list = $("decisionsList");
+      list.replaceChildren();
 
-      container.replaceChildren();
+      message("decisionsMessage", "");
 
-      displayMessage(
-        "resultsMessage",
-        ""
+      // Loads published, finished polls only.
+      // Individual voter identifiers are never returned.
+
+      const historyResult = await db.rpc(
+        "council_public_history"
       );
 
-      if (!polls.length) {
-        const empty =
-          document.createElement("p");
-
-        empty.className = "result-empty";
-
-        empty.textContent =
-          "No polls yet. Voting results will appear here.";
-
-        container.appendChild(empty);
-        return;
-      }
-
-      const { data, error } =
-        await db.rpc(
-          "council_admin_results"
-        );
-
-      if (error) {
-        console.error(
-          "Results error:",
-          error
-        );
-
-        displayMessage(
-          "resultsMessage",
-          "Unable to load results: " +
-          error.message,
+      if (historyResult.error) {
+        message(
+          "decisionsMessage",
+          "Unable to load history: " +
+            historyResult.error.message,
           "error"
         );
-
         return;
       }
 
-      const results = data || [];
+      const history = historyResult.data || [];
 
-      for (const poll of polls) {
-        const card =
-          document.createElement("article");
+      if (!history.length) {
+        empty(
+          list,
+          "No completed Council votes yet. Decisions will appear here after the first poll closes."
+        );
+        return;
+      }
 
-        card.className = "poll-card";
+      // Admin-only update records.
 
-        const status =
-          document.createElement("span");
-
-        status.className = "status";
-
-        status.textContent =
-          getPollState(poll);
-
-        const title =
-          document.createElement("h3");
-
-        title.textContent =
-          poll.title;
-
-        const options = pollOptions.filter(
-          option =>
-            option.poll_id === poll.id
+      const updatesResult = await db
+        .from("council_decision_updates")
+        .select(
+          "poll_id,status,update_text,video_url,updated_at"
         );
 
-        const pollResults =
-          options.map(option => {
-            const result = results.find(
-              row =>
-                row.poll_id === poll.id &&
-                row.option_id === option.id
-            );
+      if (updatesResult.error) {
+        message(
+          "decisionsMessage",
+          "Unable to read decision updates: " +
+            updatesResult.error.message,
+          "error"
+        );
+        return;
+      }
 
-            const idea = ideas.find(
-              item =>
-                item.id === option.idea_id
-            );
+      const updates = new Map(
+        (updatesResult.data || []).map(x => [
+          x.poll_id,
+          x
+        ])
+      );
 
-            return {
-              ideaId: option.idea_id,
+      const byPoll = new Map();
 
-              text: idea
-                ? idea.idea
-                : "Idea unavailable",
+      for (const row of history) {
+        if (!byPoll.has(row.poll_id)) {
+          byPoll.set(row.poll_id, []);
+        }
 
-              votes: Number(
-                result?.vote_count || 0
-              )
-            };
-          });
+        byPoll.get(row.poll_id).push(row);
+      }
 
-        const total = pollResults.reduce(
-          (sum, item) =>
-            sum + item.votes,
-          0
+      for (const [pollId, entries] of byPoll) {
+        const first = entries[0];
+
+        const total = Number(
+          first.total_votes || 0
         );
 
-        const highestVotes = Math.max(
+        const highest = Math.max(
           0,
-          ...pollResults.map(
-            item => item.votes
+          ...entries.map(
+            x => Number(x.vote_count || 0)
           )
         );
 
+        const winners = total > 0
+          ? entries.filter(
+              x => Number(x.vote_count || 0) === highest
+            )
+          : [];
+
+        const current = updates.get(pollId);
+
+        const card = document.createElement("article");
+        card.className = "poll-card decision-card";
+
         card.append(
-          status,
-          title
+          text(
+            "span",
+            "POLL #" +
+              String(pollId).padStart(3, "0") +
+              " · Finished " +
+              dateRomania(first.poll_ended_at),
+            "status"
+          ),
+          text("h3", first.poll_title)
         );
 
-        for (const item of pollResults) {
-          const percentage = total > 0
-            ? (item.votes / total) * 100
-            : 0;
-
-          const optionBox =
-            document.createElement("div");
-
-          optionBox.className =
-            "result-option";
-
-          const heading =
-            document.createElement("div");
-
-          heading.className =
-            "result-heading";
-
-          const name =
-            document.createElement("span");
-
-          name.className =
-            "result-name";
-
-          name.textContent =
-            formatIdeaId(item.ideaId) +
-            " — " + item.text;
-
-          const count =
-            document.createElement("span");
-
-          count.className =
-            "result-count";
-
-          count.textContent =
-            item.votes +
-            (
-              item.votes === 1
-                ? " vote"
-                : " votes"
-            ) +
-            " · " +
-            percentage.toFixed(1) +
-            "%";
-
-          heading.append(
-            name,
-            count
-          );
-
-          const track =
-            document.createElement("div");
-
-          track.className =
-            "result-track";
-
-          const fill =
-            document.createElement("div");
-
-          fill.className =
-            "result-fill";
-
-          fill.style.width =
-            percentage + "%";
-
-          track.appendChild(fill);
-
-          optionBox.append(
-            heading,
-            track
-          );
-
-          const finished =
-            poll.published &&
-            Date.now() >=
-              Date.parse(poll.ends_at);
-
-          if (
-            finished &&
-            total > 0 &&
-            item.votes === highestVotes
-          ) {
-            const winner =
-              document.createElement("p");
-
-            winner.className =
-              "result-winner";
-
-            const tied =
-              pollResults.filter(
-                entry =>
-                  entry.votes === highestVotes
-              ).length > 1;
-
-            winner.textContent = tied
-              ? "Tied for first place"
-              : "Winning idea";
-
-            optionBox.appendChild(
-              winner
-            );
-          }
-
+        if (first.poll_description) {
           card.appendChild(
-            optionBox
+            text(
+              "p",
+              first.poll_description,
+              "decision-summary"
+            )
           );
         }
 
-        const totalText =
-          document.createElement("p");
+        // Show winner, tied winners, or no winner.
 
-        totalText.className =
-          "result-total";
-
-        totalText.textContent =
-          total +
-          (
-            total === 1
-              ? " total vote"
-              : " total votes"
+        if (!winners.length) {
+          card.appendChild(
+            text(
+              "p",
+              "No votes received — no winning idea.",
+              "muted"
+            )
+          );
+        } else {
+          card.appendChild(
+            text(
+              "p",
+              winners.length > 1
+                ? "Tied winning ideas:"
+                : "Winning idea:",
+              "muted"
+            )
           );
 
-        card.appendChild(
-          totalText
+          for (const winner of winners) {
+            const pct = total
+              ? Number(winner.vote_count) / total * 100
+              : 0;
+
+            card.appendChild(
+              text(
+                "p",
+                ideaLabel(winner.idea_id) +
+                  " — " +
+                  winner.idea_text +
+                  ` · ${winner.vote_count}/${total} votes (${pct.toFixed(1)}%)`,
+                "winner-name"
+              )
+            );
+          }
+        }
+
+        // Decision management form.
+
+        const form = document.createElement("form");
+
+        const statusLabel = text(
+          "label",
+          "Progress Status",
+          "decision-label"
         );
 
-        container.appendChild(
-          card
+        const select = document.createElement("select");
+        select.required = true;
+
+        const statuses = [
+          ["planned", "Planned"],
+          ["in_progress", "In Progress"],
+          ["completed", "Completed"],
+          ["cancelled", "Cancelled"]
+        ];
+
+        for (const [value, label] of statuses) {
+          const option = document.createElement("option");
+
+          option.value = value;
+          option.textContent = label;
+
+          select.appendChild(option);
+        }
+
+        select.value =
+          current?.status ||
+          first.decision_status ||
+          "planned";
+
+        const noteLabel = text(
+          "label",
+          "Update / What Happened (optional)",
+          "decision-label"
         );
+
+        const note = document.createElement("textarea");
+
+        note.maxLength = 1500;
+        note.placeholder =
+          "How is this community decision going?";
+
+        note.value = current?.update_text || "";
+
+        const videoLabel = text(
+          "label",
+          "Twitch VOD or YouTube Link (optional)",
+          "decision-label"
+        );
+
+        const video = document.createElement("input");
+
+        video.type = "url";
+        video.placeholder = "https://...";
+        video.maxLength = 2048;
+        video.value = current?.video_url || "";
+
+        const save = text(
+          "button",
+          "Save Decision Update",
+          "btn btn-small"
+        );
+
+        save.type = "submit";
+
+        const feedback = text(
+          "div",
+          "",
+          "message"
+        );
+
+        feedback.setAttribute(
+          "role",
+          "status"
+        );
+
+        form.append(
+          statusLabel,
+          select,
+          noteLabel,
+          note,
+          videoLabel,
+          video,
+          save,
+          feedback
+        );
+
+        // Save updates to Supabase.
+
+        form.addEventListener(
+          "submit",
+          async e => {
+            e.preventDefault();
+
+            if (!authorized) return;
+
+            const url = video.value.trim();
+
+            if (url) {
+              try {
+                const parsed = new URL(url);
+
+                if (parsed.protocol !== "https:") {
+                  throw new Error("HTTPS required");
+                }
+              } catch {
+                feedback.textContent =
+                  "Please use a valid https:// link.";
+
+                feedback.className = "message error";
+                return;
+              }
+            }
+
+            save.disabled = true;
+            feedback.textContent = "Saving...";
+            feedback.className = "message";
+
+            try {
+              const { error } = await db
+                .from("council_decision_updates")
+                .upsert(
+                  {
+                    poll_id: pollId,
+                    status: select.value,
+                    update_text: note.value.trim() || null,
+                    video_url: url || null,
+                    updated_at: new Date().toISOString()
+                  },
+                  {
+                    onConflict: "poll_id"
+                  }
+                );
+
+              if (error) throw error;
+
+              feedback.className = "message success";
+              feedback.textContent =
+                "Decision update saved successfully!";
+
+            } catch (error) {
+              feedback.className = "message error";
+              feedback.textContent =
+                "Unable to save: " + error.message;
+
+            } finally {
+              save.disabled = false;
+            }
+          }
+        );
+
+        card.appendChild(form);
+        list.appendChild(card);
       }
     }
 
-    /* ============================
-       REFRESH DASHBOARD
-    ============================ */
+    // ========================================
+    // REFRESH EVERYTHING
+    // ========================================
 
     async function refreshAll() {
       if (!authorized) return;
@@ -1981,12 +1877,12 @@
         await loadIdeas();
         await loadPolls();
         await loadResults();
+        await loadDecisions();
 
       } catch (error) {
-        displayMessage(
+        message(
           "pollMessage",
-          "Unable to load dashboard: " +
-          error.message,
+          "Unable to load dashboard: " + error.message,
           "error"
         );
       }
@@ -1997,12 +1893,8 @@
       refreshAll
     );
 
-    /* ============================
-       INITIALIZE
-    ============================ */
-
+    // INITIALIZE
     checkAdmin();
-
   </script>
 </body>
 </html>
