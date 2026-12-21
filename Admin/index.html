@@ -717,6 +717,253 @@
                class="message"
                role="status"></div>
         </section>
+        
+<!-- ====================================
+     05 / SONG COMPETITION MANAGER
+==================================== -->
+
+<section class="card" id="songManager">
+
+  <div class="section-label">
+    05 / Song Competition Manager
+  </div>
+
+  <h2>
+    Song Competition <span>Manager</span>
+  </h2>
+
+  <p class="muted">
+    Manage upcoming Song Battles and the
+    Wall of Fame without editing GitHub code.
+  </p>
+
+  <!-- NEXT SONG BATTLE -->
+
+  <div class="poll-card">
+    <h3>Next Song Battle</h3>
+
+    <p class="muted">
+      Update the next competition's theme,
+      rules, date and current status.
+    </p>
+
+    <form id="nextSongForm">
+
+      <label for="songNextTheme">
+        Next Competition Theme
+      </label>
+
+      <input id="songNextTheme"
+             maxlength="200"
+             placeholder="Piese de miscat bucute!"
+             required>
+
+      <label for="songNextDescription">
+        Theme Description / Rules
+      </label>
+
+      <textarea id="songNextDescription"
+                maxlength="3000"
+                placeholder="Eligible years, music genres and competition rules..."></textarea>
+
+      <div class="two-col">
+
+        <div>
+          <label for="songNextDate">
+            Event Date
+          </label>
+
+          <input id="songNextDate"
+                 maxlength="120"
+                 placeholder="e.g. January 2027">
+        </div>
+
+        <div>
+          <label for="songNextSelectedBy">
+            Theme Chosen By
+          </label>
+
+          <input id="songNextSelectedBy"
+                 maxlength="100"
+                 placeholder="Winner's Twitch username">
+        </div>
+
+      </div>
+
+      <label for="songNextStatus">
+        Event Status
+      </label>
+
+      <select id="songNextStatus">
+        <option value="To Be Announced">
+          To Be Announced
+        </option>
+        <option value="Upcoming">
+          Upcoming
+        </option>
+        <option value="Submissions Open">
+          Submissions Open
+        </option>
+        <option value="Voting Open">
+          Voting Open
+        </option>
+        <option value="Completed">
+          Completed
+        </option>
+      </select>
+
+      <div style="margin-top:22px">
+        <button id="saveNextSongBtn"
+                type="submit"
+                class="btn">
+          Save Next Song Battle
+        </button>
+      </div>
+
+    </form>
+
+    <div id="nextSongMessage"
+         class="message"
+         role="status"></div>
+
+  </div>
+
+  <!-- WALL OF FAME -->
+
+  <div class="poll-card" style="margin-top:22px">
+
+    <h3>Wall of Fame — Champions</h3>
+
+    <p class="muted">
+      Add a new champion or select an existing
+      winner to edit their information.
+    </p>
+
+    <label for="songChampionSelect">
+      Select Champion
+    </label>
+
+    <select id="songChampionSelect">
+      <option value="">
+        + Add New Champion
+      </option>
+    </select>
+
+    <form id="songChampionForm">
+
+      <div class="two-col">
+
+        <div>
+          <label for="songUsername">
+            Twitch Username
+          </label>
+
+          <input id="songUsername"
+                 maxlength="100"
+                 placeholder="Winner's username"
+                 required>
+        </div>
+
+        <div>
+          <label for="songCompetitionDate">
+            Competition Date
+          </label>
+
+          <input id="songCompetitionDate"
+                 type="date">
+        </div>
+
+      </div>
+
+      <label for="songCompetitionTheme">
+        Competition Theme
+      </label>
+
+      <input id="songCompetitionTheme"
+             maxlength="300"
+             placeholder="Theme of the competition they won">
+
+      <div class="two-col">
+
+        <div>
+          <label for="songWinningSong">
+            Winning Song
+          </label>
+
+          <input id="songWinningSong"
+                 maxlength="250"
+                 placeholder="Mockingbird">
+        </div>
+
+        <div>
+          <label for="songWinningArtist">
+            Winning Artist
+          </label>
+
+          <input id="songWinningArtist"
+                 maxlength="250"
+                 placeholder="Eminem">
+        </div>
+
+      </div>
+
+      <label for="songWalkOnSound">
+        Champion's Walk-On Sound
+      </label>
+
+      <input id="songWalkOnSound"
+             maxlength="250"
+             placeholder="Ce fumalau waaaiii">
+
+      <label for="songChampionNextTheme">
+        Next Battle Theme Chosen by Winner
+      </label>
+
+      <input id="songChampionNextTheme"
+             maxlength="300"
+             placeholder="The theme the winner selected">
+
+      <label for="songSpotifyPlaylist">
+        Spotify Playlist URL
+      </label>
+
+      <input id="songSpotifyPlaylist"
+             type="url"
+             maxlength="2048"
+             placeholder="https://open.spotify.com/playlist/...">
+
+      <div class="poll-actions">
+
+        <button id="saveChampionBtn"
+                type="submit"
+                class="btn">
+          Save Champion
+        </button>
+
+        <button id="newChampionBtn"
+                type="button"
+                class="btn btn-outline">
+          New Champion
+        </button>
+
+        <button id="deleteChampionBtn"
+                type="button"
+                class="btn btn-outline hidden">
+          Delete Champion
+        </button>
+
+      </div>
+
+    </form>
+
+    <div id="championMessage"
+         class="message"
+         role="status"></div>
+
+  </div>
+
+</section>
+
 
       </div>
     </div>
@@ -1866,6 +2113,451 @@
       }
     }
 
+// ========================================
+// 05 / SONG COMPETITION MANAGER
+// ========================================
+
+let songChampions = [];
+
+const songFields = {
+  username: "songUsername",
+  competition_date: "songCompetitionDate",
+  competition_theme: "songCompetitionTheme",
+  winning_song: "songWinningSong",
+  winning_artist: "songWinningArtist",
+  walk_on_sound: "songWalkOnSound",
+  next_theme: "songChampionNextTheme",
+  spotify_playlist: "songSpotifyPlaylist"
+};
+
+// ========================================
+// LOAD SONG COMPETITION DATA
+// ========================================
+
+async function loadSongCompetition() {
+  if (!authorized) return;
+
+  const [nextResult, championResult] =
+    await Promise.all([
+      db
+        .from("song_competition_next")
+        .select("*")
+        .eq("id", 1)
+        .maybeSingle(),
+
+      db
+        .from("song_competition_champions")
+        .select("*")
+        .order("id", { ascending: false })
+    ]);
+
+  if (nextResult.error) {
+    throw nextResult.error;
+  }
+
+  if (championResult.error) {
+    throw championResult.error;
+  }
+
+  const next = nextResult.data;
+
+  $("songNextTheme").value =
+    next?.theme || "";
+
+  $("songNextDescription").value =
+    next?.description || "";
+
+  $("songNextDate").value =
+    next?.event_date || "";
+
+  $("songNextSelectedBy").value =
+    next?.selected_by || "";
+
+  $("songNextStatus").value =
+    next?.status || "To Be Announced";
+
+  songChampions = championResult.data || [];
+
+  const selectedId =
+    $("songChampionSelect").value;
+
+  renderSongChampionOptions(selectedId);
+}
+
+function renderSongChampionOptions(selectedId = "") {
+  const select = $("songChampionSelect");
+
+  select.replaceChildren();
+
+  const newOption =
+    document.createElement("option");
+
+  newOption.value = "";
+  newOption.textContent =
+    "+ Add New Champion";
+
+  select.appendChild(newOption);
+
+  for (const champion of songChampions) {
+    const option =
+      document.createElement("option");
+
+    option.value = String(champion.id);
+
+    option.textContent =
+      "Champion #" +
+      String(champion.id).padStart(3, "0") +
+      " — " +
+      champion.username;
+
+    select.appendChild(option);
+  }
+
+  const exists = songChampions.some(
+    champion =>
+      String(champion.id) === selectedId
+  );
+
+  select.value = exists ? selectedId : "";
+
+  displaySelectedSongChampion();
+}
+
+// ========================================
+// SELECT / EDIT CHAMPION
+// ========================================
+
+function displaySelectedSongChampion() {
+  const id = $("songChampionSelect").value;
+
+  const champion = songChampions.find(
+    item => String(item.id) === id
+  );
+
+  for (const [field, inputId] of
+       Object.entries(songFields)) {
+
+    $(inputId).value =
+      champion?.[field] || "";
+  }
+
+  $("deleteChampionBtn").classList.toggle(
+    "hidden",
+    !champion
+  );
+}
+
+$("songChampionSelect").addEventListener(
+  "change",
+  () => {
+    displaySelectedSongChampion();
+    message("championMessage", "");
+  }
+);
+
+$("newChampionBtn").addEventListener(
+  "click",
+  () => {
+    $("songChampionSelect").value = "";
+    displaySelectedSongChampion();
+
+    message(
+      "championMessage",
+      "Ready to add a new champion."
+    );
+  }
+);
+
+// ========================================
+// VALIDATE SPOTIFY PLAYLIST
+// ========================================
+
+function validSpotifyPlaylist(value) {
+  if (!value) return true;
+
+  try {
+    const url = new URL(value);
+
+    return (
+      url.protocol === "https:" &&
+      url.hostname === "open.spotify.com" &&
+      /^\/playlist\/[A-Za-z0-9]+\/?$/.test(
+        url.pathname
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
+// ========================================
+// SAVE NEXT SONG BATTLE
+// ========================================
+
+$("nextSongForm").addEventListener(
+  "submit",
+  async event => {
+    event.preventDefault();
+
+    if (!authorized) return;
+
+    const button = $("saveNextSongBtn");
+
+    const payload = {
+      id: 1,
+
+      theme:
+        $("songNextTheme").value.trim(),
+
+      description:
+        $("songNextDescription").value.trim(),
+
+      event_date:
+        $("songNextDate").value.trim(),
+
+      selected_by:
+        $("songNextSelectedBy").value.trim(),
+
+      status:
+        $("songNextStatus").value,
+
+      updated_at:
+        new Date().toISOString()
+    };
+
+    if (!payload.theme) {
+      message(
+        "nextSongMessage",
+        "Please enter the next competition theme.",
+        "error"
+      );
+      return;
+    }
+
+    button.disabled = true;
+
+    message(
+      "nextSongMessage",
+      "Saving next Song Battle..."
+    );
+
+    try {
+      const { error } = await db
+        .from("song_competition_next")
+        .upsert(payload, {
+          onConflict: "id"
+        });
+
+      if (error) throw error;
+
+      message(
+        "nextSongMessage",
+        "Next Song Battle saved successfully!",
+        "success"
+      );
+
+    } catch (error) {
+      message(
+        "nextSongMessage",
+        "Unable to save: " + error.message,
+        "error"
+      );
+
+    } finally {
+      button.disabled = false;
+    }
+  }
+);
+
+// ========================================
+// SAVE CHAMPION
+// ========================================
+
+$("songChampionForm").addEventListener(
+  "submit",
+  async event => {
+    event.preventDefault();
+
+    if (!authorized) return;
+
+    const selectedId =
+      $("songChampionSelect").value;
+
+    const payload = {};
+
+    for (const [field, inputId] of
+         Object.entries(songFields)) {
+
+      payload[field] = $(inputId).value.trim();
+    }
+
+    payload.competition_date =
+      payload.competition_date || null;
+
+    payload.updated_at =
+      new Date().toISOString();
+
+    if (!payload.username) {
+      message(
+        "championMessage",
+        "Please enter a Twitch username.",
+        "error"
+      );
+      return;
+    }
+
+    if (!validSpotifyPlaylist(
+      payload.spotify_playlist
+    )) {
+      message(
+        "championMessage",
+        "Please enter a valid Spotify playlist URL.",
+        "error"
+      );
+      return;
+    }
+
+    const button = $("saveChampionBtn");
+
+    button.disabled = true;
+
+    message(
+      "championMessage",
+      "Saving champion..."
+    );
+
+    try {
+      let result;
+      let savedId = selectedId;
+
+      if (selectedId) {
+        result = await db
+          .from("song_competition_champions")
+          .update(payload)
+          .eq("id", selectedId)
+          .select("id")
+          .single();
+
+      } else {
+        result = await db
+          .from("song_competition_champions")
+          .insert(payload)
+          .select("id")
+          .single();
+      }
+
+      if (result.error) {
+        throw result.error;
+      }
+
+      savedId = String(result.data.id);
+
+      const refreshed = await db
+        .from("song_competition_champions")
+        .select("*")
+        .order("id", {
+          ascending: false
+        });
+
+      if (refreshed.error) {
+        throw refreshed.error;
+      }
+
+      songChampions = refreshed.data || [];
+
+      renderSongChampionOptions(savedId);
+
+      message(
+        "championMessage",
+        "Champion saved successfully!",
+        "success"
+      );
+
+    } catch (error) {
+      message(
+        "championMessage",
+        "Unable to save: " + error.message,
+        "error"
+      );
+
+    } finally {
+      button.disabled = false;
+    }
+  }
+);
+
+// ========================================
+// DELETE CHAMPION
+// ========================================
+
+$("deleteChampionBtn").addEventListener(
+  "click",
+  async () => {
+    if (!authorized) return;
+
+    const id =
+      $("songChampionSelect").value;
+
+    if (!id) return;
+
+    const champion = songChampions.find(
+      item => String(item.id) === id
+    );
+
+    if (!champion) return;
+
+    const confirmed = window.confirm(
+      "Permanently delete the Wall of Fame entry for " +
+      champion.username +
+      "? This cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    $("deleteChampionBtn").disabled = true;
+
+    try {
+      const { error } = await db
+        .from("song_competition_champions")
+        .delete()
+        .eq("id", id);
+
+      if (error) throw error;
+
+      const refreshed = await db
+        .from("song_competition_champions")
+        .select("*")
+        .order("id", {
+          ascending: false
+        });
+
+      if (refreshed.error) {
+        throw refreshed.error;
+      }
+
+      songChampions = refreshed.data || [];
+
+      renderSongChampionOptions("");
+
+      message(
+        "championMessage",
+        "Champion deleted successfully.",
+        "success"
+      );
+
+    } catch (error) {
+      message(
+        "championMessage",
+        "Unable to delete: " + error.message,
+        "error"
+      );
+
+    } finally {
+      $("deleteChampionBtn").disabled = false;
+    }
+  }
+);
+
     // ========================================
     // REFRESH EVERYTHING
     // ========================================
@@ -1878,7 +2570,16 @@
         await loadPolls();
         await loadResults();
         await loadDecisions();
-
+        try {
+  await loadSongCompetition();
+} catch (error) {
+  message(
+    "nextSongMessage",
+    "Unable to load Song Competition: " +
+      error.message,
+    "error"
+  );
+}
       } catch (error) {
         message(
           "pollMessage",
