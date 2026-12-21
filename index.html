@@ -1,1 +1,985 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0c14">
+
+  <meta name="description"
+    content="The Parlor Council — community ideas, votes, decisions, challenges and future stream events.">
+
+  <title>The Parlor Council | KlawdiaTV</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root {
+      --bg: #0c0c14;
+      --surface: #151625;
+      --surface-2: #1a2340;
+      --purple: #a755f7;
+      --purple-light: #c48cff;
+      --text: #f8f4ef;
+      --muted: #b8b4c5;
+      --border: rgba(248,244,239,.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: "Cinzel", Georgia, serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--purple-light);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .purple {
+      color: var(--purple-light);
+    }
+
+    /* =========================
+       NAVIGATION
+    ========================= */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12,12,20,.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      color: var(--purple-light);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px 19px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .79rem;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple-light);
+    }
+
+    .nav-links a.active {
+      color: var(--purple-light);
+      font-weight: 700;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      text-align: center;
+      padding: 105px 0 95px;
+      background:
+        radial-gradient(
+          ellipse at 50% 15%,
+          rgba(167,85,247,.25),
+          transparent 65%
+        );
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .78rem;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      line-height: 1.2;
+      margin: 22px 0;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-style: italic;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      margin: 25px auto 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    /* =========================
+       BUTTONS
+    ========================= */
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      min-height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--purple);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .85rem;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: rgba(167,85,247,.15);
+    }
+
+    .button-primary {
+      background: var(--purple);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: var(--purple-light);
+      color: var(--bg);
+    }
+
+    /* =========================
+       SECTIONS
+    ========================= */
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-alt {
+      background: rgba(255,255,255,.015);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 38px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* =========================
+       COUNCIL CARDS
+    ========================= */
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .card-number {
+      color: var(--purple-light);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin: 16px 0 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: 0;
+    }
+
+    /* =========================
+       EMPTY STATES
+    ========================= */
+
+    .empty-state {
+      max-width: 850px;
+      margin: auto;
+      background: var(--surface);
+      border: 1px solid rgba(196,140,255,.25);
+      border-radius: 22px;
+      padding: 45px 30px;
+      text-align: center;
+    }
+
+    .empty-symbol {
+      display: block;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    .empty-state h3 {
+      color: var(--purple-light);
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+    }
+
+    .empty-state p {
+      max-width: 600px;
+      margin: auto;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* =========================
+       HOW IT WORKS
+    ========================= */
+
+    .steps {
+      max-width: 850px;
+      margin: auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 15px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--surface);
+    }
+
+    .step-number {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--purple-light);
+    }
+
+    .step h3 {
+      margin: 0 0 7px;
+      font-size: 1rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    /* =========================
+       FINAL INVITATION
+    ========================= */
+
+    .closing {
+      text-align: center;
+      padding: 90px 0;
+      background:
+        radial-gradient(
+          ellipse at center,
+          rgba(127,9,194,.2),
+          transparent 65%
+        );
+    }
+
+    .closing h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.35;
+    }
+
+    .closing p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.6rem;
+      font-style: italic;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 35px 20px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    footer a {
+      color: var(--purple-light);
+      text-decoration: none;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 1000px) {
+
+      .nav {
+        flex-direction: column;
+        padding: 16px 0;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 750px) {
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+    }
+
+    @media (max-width: 550px) {
+
+      .container {
+        width: calc(100% - 28px);
+      }
+
+      .nav-links {
+        gap: 10px 15px;
+      }
+
+      .nav-links a {
+        font-size: .78rem;
+      }
+
+      .empty-state {
+        padding: 30px 20px;
+      }
+
+      .step {
+        grid-template-columns: 40px 1fr;
+        padding: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button {
+        transition: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       HEADER & NAVIGATION
+  ========================= -->
+
+  <header>
+
+    <nav class="container nav"
+         aria-label="Main navigation">
+
+      <a class="brand"
+         href="https://klawdiatv.github.io/The-Parlor/">
+        THE <span>PARLOR</span>
+      </a>
+
+      <div class="nav-links">
+
+        <a href="https://klawdiatv.github.io/Events/">
+          Events Main Page
+        </a>
+
+        <a href="https://klawdiatv.github.io/Events/Backlog-Adventures/">
+          Backlog Adventures
+        </a>
+
+        <a href="https://klawdiatv.github.io/Community-Games/">
+          Community Gaming
+        </a>
+
+        <a href="https://klawdiatv.github.io/The-Parlor-Council/"
+           class="active"
+           aria-current="page">
+          The Council
+        </a>
+
+        <a href="https://klawdiatv.github.io/Events/Song-Competition/">
+          Wall of Fame
+        </a>
+
+        <a href="https://klawdiatv.github.io/The-Parlor/">
+          Main Website
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+      <div class="container">
+
+        <div class="eyebrow">
+          03 / COMMUNITY DECISIONS
+        </div>
+
+        <h1>
+          THE PARLOR<br>
+          <span class="purple">COUNCIL</span>
+        </h1>
+
+        <p class="subtitle">
+          You make the decisions.
+          I deal with the consequences.
+        </p>
+
+        <p class="hero-description">
+          Welcome to The Parlor Council,
+          where the community helps shape
+          upcoming challenges, events,
+          and the occasional terrible idea.
+        </p>
+
+        <div class="button-row">
+
+          <a class="button button-primary"
+             href="#votes">
+            Open Votes
+          </a>
+
+          <a class="button"
+             href="#ideas">
+            Suggest an Idea
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         ABOUT THE COUNCIL
+    ========================= -->
+
+    <section class="section" id="about">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">
+            01 / YOUR VOICE MATTERS
+          </div>
+
+          <h2>
+            Welcome to
+            <span class="purple">The Council</span>
+          </h2>
+
+          <p>
+            This is where your suggestions
+            can become our next community adventure.
+          </p>
+
+        </div>
+
+        <div class="card-grid">
+
+          <article class="card">
+
+            <div class="card-number">
+              01 / SUGGEST
+            </div>
+
+            <h3>Bring Your Ideas</h3>
+
+            <p>
+              Got an idea for a challenge,
+              community event, or something
+              we should try on stream?
+              Share it with the community.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <div class="card-number">
+              02 / DECIDE
+            </div>
+
+            <h3>Help Choose</h3>
+
+            <p>
+              When a proposal is ready,
+              the community can help decide
+              which ideas we take forward.
+              Voting details will be
+              announced with each proposal.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <div class="card-number">
+              03 / EXPERIENCE
+            </div>
+
+            <h3>Watch It Happen</h3>
+
+            <p>
+              The selected ideas can become
+              future streams, challenges,
+              and community activities.
+
+              Because apparently giving
+              chat more power is a great idea.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         OPEN VOTES
+    ========================= -->
+
+    <section class="section section-alt" id="votes">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">
+            02 / CURRENT DECISIONS
+          </div>
+
+          <h2>
+            Open <span class="purple">Votes</span>
+          </h2>
+
+          <p>
+            The decisions currently
+            waiting for the community.
+          </p>
+
+        </div>
+
+        <div class="empty-state">
+
+          <span class="empty-symbol"
+                aria-hidden="true">
+            🗳️
+          </span>
+
+          <h3>No Active Votes Yet</h3>
+
+          <p>
+            The Council has no open votes right now.
+            When we have something for the community
+            to decide, the details will appear here.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         HOW IT WORKS
+    ========================= -->
+
+    <section class="section" id="how-it-works">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">
+            03 / THE PROCESS
+          </div>
+
+          <h2>
+            How the
+            <span class="purple">Council Works</span>
+          </h2>
+
+          <p>
+            A simple way to turn community
+            suggestions into actual events.
+          </p>
+
+        </div>
+
+        <div class="steps">
+
+          <div class="step">
+
+            <div class="step-number">01</div>
+
+            <div>
+              <h3>Suggest an Idea</h3>
+              <p>
+                Share an idea for a future
+                challenge, event,
+                or community activity.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="step">
+
+            <div class="step-number">02</div>
+
+            <div>
+              <h3>We Discuss It</h3>
+              <p>
+                We look at the suggestions together
+                and see what is realistic,
+                entertaining, and possible
+                to organize.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="step">
+
+            <div class="step-number">03</div>
+
+            <div>
+              <h3>The Community Decides</h3>
+              <p>
+                When a vote is announced,
+                participate using the voting method
+                specified for that particular decision.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="step">
+
+            <div class="step-number">04</div>
+
+            <div>
+              <h3>We Make It Happen</h3>
+              <p>
+                Once an idea is selected
+                and scheduled,
+                we'll announce the details
+                and bring it to the stream.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         SUGGEST AN IDEA
+    ========================= -->
+
+    <section class="section section-alt" id="ideas">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">
+            04 / COMMUNITY SUGGESTIONS
+          </div>
+
+          <h2>
+            Suggest
+            <span class="purple">an Idea</span>
+          </h2>
+
+          <p>
+            Some of our best moments
+            start with a questionable suggestion.
+          </p>
+
+        </div>
+
+        <div class="empty-state">
+
+          <span class="empty-symbol"
+                aria-hidden="true">
+            💡
+          </span>
+
+          <h3>Got Something in Mind?</h3>
+
+          <p>
+            Whether it's a ridiculous stream challenge,
+            a community activity,
+            or a completely unexpected event,
+            bring your idea to The Parlor Discord.
+          </p>
+
+          <div class="button-row">
+
+            <a class="button button-primary"
+               href="https://discord.gg/GVma5WS5bu"
+               target="_blank"
+               rel="noopener noreferrer">
+              Join the Discord
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         COUNCIL DECISION HISTORY
+    ========================= -->
+
+    <section class="section" id="decisions">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">
+            05 / COUNCIL HISTORY
+          </div>
+
+          <h2>
+            Council
+            <span class="purple">Decisions</span>
+          </h2>
+
+          <p>
+            A record of the ideas and activities
+            chosen by the community.
+          </p>
+
+        </div>
+
+        <div class="empty-state">
+
+          <span class="empty-symbol"
+                aria-hidden="true">
+            📜
+          </span>
+
+          <h3>Our First Decision Awaits</h3>
+
+          <p>
+            When the Council starts making decisions,
+            we'll keep a record of the results here.
+            Future chaos deserves proper documentation.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         FINAL INVITATION
+    ========================= -->
+
+    <section class="closing">
+
+      <div class="container">
+
+        <div class="eyebrow">
+          THE PARLOR COUNCIL
+        </div>
+
+        <h2>
+          YOUR IDEAS.<br>
+          <span class="purple">
+            OUR NEXT ADVENTURE.
+          </span>
+        </h2>
+
+        <p>
+          You've got the ideas.
+          I've got the questionable judgment
+          to actually try them.
+        </p>
+
+        <div class="button-row">
+
+          <a class="button button-primary"
+             href="https://discord.gg/GVma5WS5bu"
+             target="_blank"
+             rel="noopener noreferrer">
+            Join the Community
+          </a>
+
+          <a class="button"
+             href="https://klawdiatv.github.io/Events/">
+            Explore Other Events
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
+  <footer>
+
+    <div class="container">
+
+      <p>
+        &copy; <span id="year"></span>
+        The Parlor · KlawdiaTV
+      </p>
+
+      <p>
+        Made with coffee,
+        community decisions,
+        and questionable consequences.
+      </p>
+
+      <p>
+        <a href="https://klawdiatv.github.io/Events/">
+          Back to All Events
+        </a>
+      </p>
+
+    </div>
+
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
