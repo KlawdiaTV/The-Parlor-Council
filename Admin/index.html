@@ -6,9 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c14">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Private administration dashboard for The Parlor Council.">
   <title>Council Control Room | The Parlor</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
 
   <style>
@@ -25,7 +27,13 @@
       --green: #a1e5b7;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -39,11 +47,17 @@
       font-family: Cinzel, Georgia, serif;
     }
 
-    a { color: var(--light); }
+    a {
+      color: var(--light);
+    }
 
-    button, input, textarea { font: inherit; }
+    button, input, textarea {
+      font: inherit;
+    }
 
-    button { cursor: pointer; }
+    button {
+      cursor: pointer;
+    }
 
     button:disabled {
       opacity: .5;
@@ -59,6 +73,14 @@
       width: min(1120px, calc(100% - 32px));
       margin: auto;
     }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ============================
+       NAVIGATION
+    ============================ */
 
     header {
       border-bottom: 1px solid var(--border);
@@ -82,7 +104,9 @@
       font-size: 1rem;
     }
 
-    .brand span { color: var(--light); }
+    .brand span {
+      color: var(--light);
+    }
 
     .nav-right {
       display: flex;
@@ -95,6 +119,10 @@
       text-decoration: none;
       font-size: .85rem;
     }
+
+    /* ============================
+       HERO
+    ============================ */
 
     .hero {
       text-align: center;
@@ -120,7 +148,8 @@
       margin: 16px 0;
     }
 
-    h1 span, h2 span {
+    h1 span,
+    h2 span {
       color: var(--light);
     }
 
@@ -131,6 +160,10 @@
       color: var(--muted);
       margin: 0;
     }
+
+    /* ============================
+       GENERAL CARDS
+    ============================ */
 
     .card {
       background: var(--surface);
@@ -149,8 +182,6 @@
       color: var(--muted);
       font-size: .9rem;
     }
-
-    .hidden { display: none !important; }
 
     label {
       display: block;
@@ -173,6 +204,10 @@
       min-height: 90px;
       resize: vertical;
     }
+
+    /* ============================
+       BUTTONS
+    ============================ */
 
     .btn {
       display: inline-flex;
@@ -203,6 +238,10 @@
       font-size: .8rem;
     }
 
+    /* ============================
+       LOGIN
+    ============================ */
+
     .login-card {
       max-width: 470px;
       margin: 0 auto 80px;
@@ -216,8 +255,17 @@
       font-size: .9rem;
     }
 
-    .message.error { color: var(--danger); }
-    .message.success { color: var(--green); }
+    .message.error {
+      color: var(--danger);
+    }
+
+    .message.success {
+      color: var(--green);
+    }
+
+    /* ============================
+       DASHBOARD STATISTICS
+    ============================ */
 
     .stats {
       display: grid;
@@ -244,6 +292,10 @@
       font-size: .78rem;
       color: var(--muted);
     }
+
+    /* ============================
+       POLL CREATOR
+    ============================ */
 
     .two-col {
       display: grid;
@@ -314,6 +366,10 @@
       margin-top: 10px;
     }
 
+    /* ============================
+       POLL MANAGEMENT
+    ============================ */
+
     .poll-list {
       display: grid;
       gap: 14px;
@@ -362,6 +418,72 @@
       font-weight: 700;
     }
 
+    /* ============================
+       VOTING RESULTS
+    ============================ */
+
+    .result-option {
+      margin: 18px 0;
+    }
+
+    .result-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 9px;
+    }
+
+    .result-name {
+      font-size: .88rem;
+      overflow-wrap: anywhere;
+    }
+
+    .result-count {
+      color: var(--light);
+      font-weight: 700;
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+
+    .result-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #302b42;
+      overflow: hidden;
+    }
+
+    .result-fill {
+      height: 100%;
+      width: 0;
+      background: var(--purple);
+      border-radius: inherit;
+    }
+
+    .result-total {
+      color: var(--muted);
+      font-size: .81rem;
+      margin-top: 15px;
+    }
+
+    .result-winner {
+      color: var(--green);
+      font-weight: 700;
+      font-size: .82rem;
+      margin-top: 10px;
+    }
+
+    .result-empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 26px 15px;
+    }
+
+    /* ============================
+       FOOTER
+    ============================ */
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -371,17 +493,44 @@
       margin-top: 60px;
     }
 
+    /* ============================
+       RESPONSIVE
+    ============================ */
+
     @media (max-width: 750px) {
-      .stats { grid-template-columns: 1fr 1fr 1fr; }
-      .two-col { grid-template-columns: 1fr; }
-      .card { padding: 20px; }
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px;
+      }
     }
 
     @media (max-width: 500px) {
-      .stats { gap: 7px; }
-      .stat { padding: 13px 6px; }
-      .stat strong { font-size: 1.5rem; }
-      .stat span { font-size: .68rem; }
+      .stats {
+        gap: 7px;
+      }
+
+      .stat {
+        padding: 13px 6px;
+      }
+
+      .stat strong {
+        font-size: 1.5rem;
+      }
+
+      .stat span {
+        font-size: .68rem;
+      }
+
+      .result-heading {
+        flex-wrap: wrap;
+      }
     }
   </style>
 
@@ -389,30 +538,50 @@
 </head>
 
 <body>
+
+  <!-- ============================
+       HEADER
+  ============================ -->
+
   <header>
     <nav class="container nav">
+
       <a class="brand"
          href="https://klawdiatv.github.io/The-Parlor-Council/">
         THE <span>PARLOR</span> COUNCIL
       </a>
 
       <div class="nav-right">
+
         <a href="https://klawdiatv.github.io/The-Parlor-Council/">
           Back to The Council
         </a>
+
         <button id="signOutBtn"
                 class="btn btn-small btn-outline hidden"
                 type="button">
           Sign Out
         </button>
+
       </div>
     </nav>
   </header>
 
   <main>
+
+    <!-- ============================
+         HERO
+    ============================ -->
+
     <section class="hero container">
-      <div class="eyebrow">Private Council Administration</div>
-      <h1>COUNCIL <span>CONTROL ROOM</span></h1>
+      <div class="eyebrow">
+        Private Council Administration
+      </div>
+
+      <h1>
+        COUNCIL <span>CONTROL ROOM</span>
+      </h1>
+
       <p class="subtitle">
         Your community's ideas. Your questionable decisions.
       </p>
@@ -420,14 +589,19 @@
 
     <div class="container">
 
-      <!-- LOGIN -->
+      <!-- ============================
+           LOGIN
+      ============================ -->
+
       <section id="loginSection" class="card login-card">
         <h2>Admin Login</h2>
+
         <p class="muted">
           Sign in with your authorized Supabase admin account.
         </p>
 
         <form id="loginForm">
+
           <label for="email">Email</label>
           <input id="email"
                  type="email"
@@ -441,10 +615,13 @@
                  required>
 
           <div style="margin-top:22px">
-            <button id="loginBtn" class="btn" type="submit">
+            <button id="loginBtn"
+                    class="btn"
+                    type="submit">
               Sign In
             </button>
           </div>
+
         </form>
 
         <div id="loginMessage"
@@ -452,28 +629,46 @@
              role="status"></div>
       </section>
 
-      <!-- DASHBOARD -->
+      <!-- ============================
+           DASHBOARD
+      ============================ -->
+
       <div id="dashboard" class="hidden">
 
+        <!-- STATS -->
+
         <div class="stats">
+
           <div class="stat">
             <strong id="totalIdeas">0</strong>
             <span>Community Ideas</span>
           </div>
+
           <div class="stat">
             <strong id="activePolls">0</strong>
             <span>Open Polls</span>
           </div>
+
           <div class="stat">
             <strong id="totalPolls">0</strong>
             <span>Total Polls</span>
           </div>
+
         </div>
 
-        <!-- CREATE -->
+        <!-- ============================
+             CREATE NEW POLL
+        ============================ -->
+
         <section class="card">
-          <div class="section-label">01 / Poll Creator</div>
-          <h2>Create a <span>New Vote</span></h2>
+
+          <div class="section-label">
+            01 / Poll Creator
+          </div>
+
+          <h2>
+            Create a <span>New Vote</span>
+          </h2>
 
           <p class="muted">
             Choose at least two community ideas, set the
@@ -482,7 +677,11 @@
           </p>
 
           <form id="pollForm">
-            <label for="pollTitle">Poll Title</label>
+
+            <label for="pollTitle">
+              Poll Title
+            </label>
+
             <input id="pollTitle"
                    maxlength="150"
                    placeholder="Which challenge should we try next?"
@@ -491,15 +690,18 @@
             <label for="pollDescription">
               Description (optional)
             </label>
+
             <textarea id="pollDescription"
                       maxlength="1000"
                       placeholder="What are we voting on?"></textarea>
 
             <div class="two-col">
+
               <div>
                 <label for="pollStart">
                   Voting Starts (Romania time)
                 </label>
+
                 <input id="pollStart"
                        type="datetime-local"
                        required>
@@ -509,19 +711,24 @@
                 <label for="pollEnd">
                   Voting Ends (Romania time)
                 </label>
+
                 <input id="pollEnd"
                        type="datetime-local"
                        required>
               </div>
+
             </div>
 
             <div class="idea-toolbar">
+
               <label for="ideaSearch">
                 Select Community Ideas
               </label>
+
               <input id="ideaSearch"
                      type="search"
                      placeholder="Search idea text or #001...">
+
             </div>
 
             <div id="ideaList" class="idea-list">
@@ -539,17 +746,28 @@
                     type="submit">
               Save Poll as Draft
             </button>
+
           </form>
 
           <div id="createMessage"
                class="message"
                role="status"></div>
+
         </section>
 
-        <!-- POLL MANAGEMENT -->
+        <!-- ============================
+             POLL MANAGEMENT
+        ============================ -->
+
         <section class="card">
-          <div class="section-label">02 / Poll Management</div>
-          <h2>Manage <span>Polls</span></h2>
+
+          <div class="section-label">
+            02 / Poll Management
+          </div>
+
+          <h2>
+            Manage <span>Polls</span>
+          </h2>
 
           <p class="muted">
             Review saved drafts, publish polls, and close
@@ -566,35 +784,68 @@
           <div id="pollList"
                class="poll-list"
                style="margin-top:20px">
-            <p class="muted">Loading polls...</p>
+            <p class="muted">
+              Loading polls...
+            </p>
           </div>
 
           <div id="pollMessage"
                class="message"
                role="status"></div>
+
         </section>
 
-        <!-- RESULTS NOTICE -->
+        <!-- ============================
+             VOTING RESULTS
+        ============================ -->
+
         <section class="card">
-          <div class="section-label">03 / Results</div>
-          <h2>Voting <span>Results</span></h2>
+
+          <div class="section-label">
+            03 / Results
+          </div>
+
+          <h2>
+            Voting <span>Results</span>
+          </h2>
 
           <p class="muted">
-            Results will be added through a protected
-            server endpoint. Individual voter identifiers
-            will never be displayed here.
+            Follow community voting results, see which
+            ideas are leading, and review completed polls.
+            Individual voter information remains private.
           </p>
+
+          <div id="resultsList" class="poll-list">
+            <p class="muted">
+              Loading voting results...
+            </p>
+          </div>
+
+          <div id="resultsMessage"
+               class="message"
+               role="status"></div>
+
         </section>
 
       </div>
     </div>
+
   </main>
+
+  <!-- ============================
+       FOOTER
+  ============================ -->
 
   <footer>
     The Parlor Council · Private Admin Panel · KlawdiaTV
   </footer>
 
+  <!-- ============================
+       JAVASCRIPT
+  ============================ -->
+
   <script>
+
     /* ============================
        SUPABASE CONFIGURATION
     ============================ */
@@ -604,6 +855,7 @@
 
     // Public publishable key only.
     // Never place a service-role key here.
+
     const SUPABASE_KEY =
       "sb_publishable_px25_MjF01LvE8L-eqOG6Q_7iVFnv_2";
 
@@ -622,6 +874,10 @@
 
     const PAGE_SIZE = 500;
 
+    /* ============================
+       HELPERS
+    ============================ */
+
     function displayMessage(id, text, type = "") {
       const element = $(id);
       element.textContent = text;
@@ -634,14 +890,17 @@
 
     function setLoggedOut(message = "") {
       authorized = false;
+
       $("dashboard").classList.add("hidden");
       $("signOutBtn").classList.add("hidden");
       $("loginSection").classList.remove("hidden");
+
       displayMessage("loginMessage", message);
     }
 
     function setLoggedIn() {
       authorized = true;
+
       $("loginSection").classList.add("hidden");
       $("dashboard").classList.remove("hidden");
       $("signOutBtn").classList.remove("hidden");
@@ -678,7 +937,7 @@
     }
 
     /* ============================
-       LOGIN AND LOGOUT
+       LOGIN
     ============================ */
 
     $("loginForm").addEventListener(
@@ -687,6 +946,7 @@
         event.preventDefault();
 
         $("loginBtn").disabled = true;
+
         displayMessage(
           "loginMessage",
           "Signing in..."
@@ -702,6 +962,7 @@
           if (error) throw error;
 
           $("password").value = "";
+
           await checkAdmin();
 
         } catch (error) {
@@ -716,14 +977,20 @@
       }
     );
 
+    /* ============================
+       SIGN OUT
+    ============================ */
+
     $("signOutBtn").addEventListener(
       "click",
       async () => {
         await db.auth.signOut();
+
         ideas = [];
         polls = [];
         pollOptions = [];
         selectedIdeaIds.clear();
+
         setLoggedOut("You have signed out.");
       }
     );
@@ -740,20 +1007,30 @@
         const { data, error } = await db
           .from("council_ideas")
           .select("id, idea, created_at")
-          .order("id", { ascending: false })
-          .range(from, from + PAGE_SIZE - 1);
+          .order("id", {
+            ascending: false
+          })
+          .range(
+            from,
+            from + PAGE_SIZE - 1
+          );
 
         if (error) throw error;
 
         results.push(...(data || []));
 
-        if (!data || data.length < PAGE_SIZE) break;
+        if (!data || data.length < PAGE_SIZE) {
+          break;
+        }
 
         from += PAGE_SIZE;
       }
 
       ideas = results;
-      $("totalIdeas").textContent = ideas.length;
+
+      $("totalIdeas").textContent =
+        ideas.length;
+
       renderIdeas();
     }
 
@@ -766,12 +1043,16 @@
       list.replaceChildren();
 
       const query = $("ideaSearch")
-        .value.trim().toLowerCase()
+        .value
+        .trim()
+        .toLowerCase()
         .replace(/^#/, "");
 
       const filtered = ideas.filter(item => {
         const id = String(item.id);
-        const label = formatIdeaId(item.id).toLowerCase();
+
+        const label =
+          formatIdeaId(item.id).toLowerCase();
 
         return (
           !query ||
@@ -782,9 +1063,12 @@
       });
 
       if (!filtered.length) {
-        const empty = document.createElement("p");
+        const empty =
+          document.createElement("p");
+
         empty.className = "muted";
         empty.style.padding = "18px";
+
         empty.textContent = ideas.length
           ? "No ideas match your search."
           : "No ideas yet. The official board opens in January 2027.";
@@ -793,34 +1077,61 @@
       }
 
       for (const item of filtered) {
-        const row = document.createElement("label");
+        const row =
+          document.createElement("label");
+
         row.className = "idea-row";
 
-        const checkbox = document.createElement("input");
+        const checkbox =
+          document.createElement("input");
+
         checkbox.type = "checkbox";
-        checkbox.checked = selectedIdeaIds.has(item.id);
 
-        checkbox.addEventListener("change", () => {
-          if (checkbox.checked) {
-            selectedIdeaIds.add(item.id);
-          } else {
-            selectedIdeaIds.delete(item.id);
+        checkbox.checked =
+          selectedIdeaIds.has(item.id);
+
+        checkbox.addEventListener(
+          "change",
+          () => {
+            if (checkbox.checked) {
+              selectedIdeaIds.add(item.id);
+            } else {
+              selectedIdeaIds.delete(item.id);
+            }
+
+            updateSelectedCount();
           }
-          updateSelectedCount();
-        });
+        );
 
-        const content = document.createElement("span");
+        const content =
+          document.createElement("span");
+
         content.className = "idea-content";
 
-        const number = document.createElement("span");
+        const number =
+          document.createElement("span");
+
         number.className = "idea-id";
-        number.textContent = formatIdeaId(item.id);
 
-        const description = document.createElement("span");
-        description.textContent = item.idea;
+        number.textContent =
+          formatIdeaId(item.id);
 
-        content.append(number, description);
-        row.append(checkbox, content);
+        const description =
+          document.createElement("span");
+
+        description.textContent =
+          item.idea;
+
+        content.append(
+          number,
+          description
+        );
+
+        row.append(
+          checkbox,
+          content
+        );
+
         list.appendChild(row);
       }
 
@@ -829,10 +1140,13 @@
 
     function updateSelectedCount() {
       const count = selectedIdeaIds.size;
+
       $("selectedCount").textContent =
-        count + (count === 1
-          ? " idea selected"
-          : " ideas selected");
+        count + (
+          count === 1
+            ? " idea selected"
+            : " ideas selected"
+        );
     }
 
     $("ideaSearch").addEventListener(
@@ -841,18 +1155,22 @@
     );
 
     /* ============================
-       DATE CONVERSION
-       datetime-local = Romanian local time
+       ROMANIAN DATE CONVERSION
     ============================ */
 
     function romanianDateToISO(value) {
       if (!value) {
-        throw new Error("Please choose both voting dates.");
+        throw new Error(
+          "Please choose both voting dates."
+        );
       }
 
-      const [datePart, timePart] = value.split("T");
+      const [datePart, timePart] =
+        value.split("T");
+
       const [year, month, day] =
         datePart.split("-").map(Number);
+
       const [hour, minute] =
         timePart.split(":").map(Number);
 
@@ -864,24 +1182,27 @@
         throw new Error("Invalid voting date.");
       }
 
-      // Find the UTC instant that corresponds to
-      // the selected wall-clock time in Bucharest.
       const desired = Date.UTC(
-        year, month - 1, day, hour, minute
+        year,
+        month - 1,
+        day,
+        hour,
+        minute
       );
 
-      const formatter = new Intl.DateTimeFormat(
-        "en-GB",
-        {
-          timeZone: "Europe/Bucharest",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          hourCycle: "h23"
-        }
-      );
+      const formatter =
+        new Intl.DateTimeFormat(
+          "en-GB",
+          {
+            timeZone: "Europe/Bucharest",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+          }
+        );
 
       let result = desired;
 
@@ -891,7 +1212,9 @@
         );
 
         const read = type => Number(
-          parts.find(part => part.type === type).value
+          parts.find(
+            part => part.type === type
+          ).value
         );
 
         const displayed = Date.UTC(
@@ -902,19 +1225,25 @@
           read("minute")
         );
 
-        const correction = desired - displayed;
-        if (correction === 0) break;
+        const correction =
+          desired - displayed;
+
+        if (correction === 0) {
+          break;
+        }
 
         result += correction;
       }
 
-      // Reject nonexistent times during DST changes.
-      const finalParts = formatter.formatToParts(
-        new Date(result)
-      );
+      const finalParts =
+        formatter.formatToParts(
+          new Date(result)
+        );
 
       const readFinal = type => Number(
-        finalParts.find(part => part.type === type).value
+        finalParts.find(
+          part => part.type === type
+        ).value
       );
 
       const finalLocal = Date.UTC(
@@ -965,11 +1294,16 @@
           return;
         }
 
-        const title = $("pollTitle").value.trim();
+        const title =
+          $("pollTitle").value.trim();
+
         const description =
           $("pollDescription").value.trim();
 
-        if (!title || title.length > 150) {
+        if (
+          !title ||
+          title.length > 150
+        ) {
           displayMessage(
             "createMessage",
             "Enter a poll title of 1–150 characters.",
@@ -985,6 +1319,7 @@
           start = romanianDateToISO(
             $("pollStart").value
           );
+
           end = romanianDateToISO(
             $("pollEnd").value
           );
@@ -997,7 +1332,9 @@
           return;
         }
 
-        if (Date.parse(end) <= Date.parse(start)) {
+        if (
+          Date.parse(end) <= Date.parse(start)
+        ) {
           displayMessage(
             "createMessage",
             "The closing date must be after the start date.",
@@ -1007,6 +1344,7 @@
         }
 
         $("createPollBtn").disabled = true;
+
         displayMessage(
           "createMessage",
           "Creating the draft poll..."
@@ -1015,20 +1353,24 @@
         let createdPollId = null;
 
         try {
-          const { data: newPoll, error: pollError } =
-            await db
-              .from("council_polls")
-              .insert({
-                title,
-                description: description || null,
-                starts_at: start,
-                ends_at: end,
-                published: false
-              })
-              .select("id")
-              .single();
+          const {
+            data: newPoll,
+            error: pollError
+          } = await db
+            .from("council_polls")
+            .insert({
+              title,
+              description: description || null,
+              starts_at: start,
+              ends_at: end,
+              published: false
+            })
+            .select("id")
+            .single();
 
-          if (pollError) throw pollError;
+          if (pollError) {
+            throw pollError;
+          }
 
           createdPollId = newPoll.id;
 
@@ -1040,13 +1382,17 @@
             })
           );
 
-          const { error: optionsError } = await db
-            .from("council_poll_options")
-            .insert(options);
+          const { error: optionsError } =
+            await db
+              .from("council_poll_options")
+              .insert(options);
 
-          if (optionsError) throw optionsError;
+          if (optionsError) {
+            throw optionsError;
+          }
 
           $("pollForm").reset();
+
           selectedIdeaIds.clear();
 
           displayMessage(
@@ -1058,14 +1404,14 @@
           await refreshAll();
 
         } catch (error) {
-          // A draft with no valid options must not be published.
-          // Try to clean up incomplete drafts.
+
           if (createdPollId !== null) {
-            const { error: cleanupError } = await db
-              .from("council_polls")
-              .delete()
-              .eq("id", createdPollId)
-              .eq("published", false);
+            const { error: cleanupError } =
+              await db
+                .from("council_polls")
+                .delete()
+                .eq("id", createdPollId)
+                .eq("published", false);
 
             if (cleanupError) {
               console.error(
@@ -1077,9 +1423,11 @@
 
           displayMessage(
             "createMessage",
-            "Unable to create poll: " + error.message,
+            "Unable to create poll: " +
+            error.message,
             "error"
           );
+
         } finally {
           $("createPollBtn").disabled = false;
         }
@@ -1091,27 +1439,38 @@
     ============================ */
 
     async function loadPolls() {
-      const [pollResult, optionResult] =
-        await Promise.all([
-          db
-            .from("council_polls")
-            .select(
-              "id, title, description, starts_at, ends_at, published, created_at"
-            )
-            .order("created_at", {
-              ascending: false
-            }),
+      const [
+        pollResult,
+        optionResult
+      ] = await Promise.all([
+        db
+          .from("council_polls")
+          .select(
+            "id, title, description, starts_at, ends_at, published, created_at"
+          )
+          .order("created_at", {
+            ascending: false
+          }),
 
-          db
-            .from("council_poll_options")
-            .select("id, poll_id, idea_id")
-        ]);
+        db
+          .from("council_poll_options")
+          .select(
+            "id, poll_id, idea_id"
+          )
+      ]);
 
-      if (pollResult.error) throw pollResult.error;
-      if (optionResult.error) throw optionResult.error;
+      if (pollResult.error) {
+        throw pollResult.error;
+      }
+
+      if (optionResult.error) {
+        throw optionResult.error;
+      }
 
       polls = pollResult.data || [];
-      pollOptions = optionResult.data || [];
+
+      pollOptions =
+        optionResult.data || [];
 
       const now = Date.now();
 
@@ -1122,8 +1481,11 @@
           Date.parse(poll.ends_at) > now
       ).length;
 
-      $("activePolls").textContent = openCount;
-      $("totalPolls").textContent = polls.length;
+      $("activePolls").textContent =
+        openCount;
+
+      $("totalPolls").textContent =
+        polls.length;
 
       renderPolls();
     }
@@ -1147,17 +1509,23 @@
     }
 
     /* ============================
-       PUBLISH OR UNPUBLISH
+       PUBLISH / UNPUBLISH POLL
     ============================ */
 
-    async function changePublication(poll, publish) {
+    async function changePublication(
+      poll,
+      publish
+    ) {
       if (!authorized) return;
 
       const options = pollOptions.filter(
         item => item.poll_id === poll.id
       );
 
-      if (publish && options.length < 2) {
+      if (
+        publish &&
+        options.length < 2
+      ) {
         displayMessage(
           "pollMessage",
           "A poll needs at least two options before publishing.",
@@ -1216,6 +1584,7 @@
       );
 
       await loadPolls();
+      await loadResults();
     }
 
     /* ============================
@@ -1224,33 +1593,49 @@
 
     function renderPolls() {
       const list = $("pollList");
+
       list.replaceChildren();
 
       if (!polls.length) {
-        const empty = document.createElement("p");
+        const empty =
+          document.createElement("p");
+
         empty.className = "muted";
+
         empty.textContent =
           "No polls yet. Create your first draft above.";
+
         list.appendChild(empty);
         return;
       }
 
       for (const poll of polls) {
-        const card = document.createElement("article");
+        const card =
+          document.createElement("article");
+
         card.className = "poll-card";
 
-        const status = document.createElement("span");
-        status.className = "status";
-        status.textContent = getPollState(poll);
+        const status =
+          document.createElement("span");
 
-        const title = document.createElement("h3");
+        status.className = "status";
+
+        status.textContent =
+          getPollState(poll);
+
+        const title =
+          document.createElement("h3");
+
         title.textContent =
           "POLL #" +
           String(poll.id).padStart(3, "0") +
           " — " + poll.title;
 
-        const dates = document.createElement("p");
+        const dates =
+          document.createElement("p");
+
         dates.className = "poll-meta";
+
         dates.textContent =
           formatDate(poll.starts_at) +
           " → " +
@@ -1260,14 +1645,19 @@
           item => item.poll_id === poll.id
         );
 
-        const optionList = document.createElement("ul");
-        optionList.className = "poll-options";
+        const optionList =
+          document.createElement("ul");
+
+        optionList.className =
+          "poll-options";
 
         for (const option of options) {
-          const item = document.createElement("li");
+          const item =
+            document.createElement("li");
 
           const idea = ideas.find(
-            entry => entry.id === option.idea_id
+            entry =>
+              entry.id === option.idea_id
           );
 
           item.textContent = idea
@@ -1278,11 +1668,17 @@
           optionList.appendChild(item);
         }
 
-        const actions = document.createElement("div");
-        actions.className = "poll-actions";
+        const actions =
+          document.createElement("div");
 
-        const toggle = document.createElement("button");
-        toggle.className = "btn btn-small";
+        actions.className =
+          "poll-actions";
+
+        const toggle =
+          document.createElement("button");
+
+        toggle.className =
+          "btn btn-small";
 
         toggle.textContent = poll.published
           ? "Unpublish Poll"
@@ -1300,7 +1696,8 @@
           !poll.published &&
           (
             options.length < 2 ||
-            Date.parse(poll.ends_at) <= Date.now()
+            Date.parse(poll.ends_at) <=
+            Date.now()
           )
         ) {
           toggle.disabled = true;
@@ -1321,6 +1718,259 @@
     }
 
     /* ============================
+       PRIVATE VOTING RESULTS
+    ============================ */
+
+    async function loadResults() {
+      if (!authorized) return;
+
+      const container =
+        $("resultsList");
+
+      container.replaceChildren();
+
+      displayMessage(
+        "resultsMessage",
+        ""
+      );
+
+      if (!polls.length) {
+        const empty =
+          document.createElement("p");
+
+        empty.className = "result-empty";
+
+        empty.textContent =
+          "No polls yet. Voting results will appear here.";
+
+        container.appendChild(empty);
+        return;
+      }
+
+      const { data, error } =
+        await db.rpc(
+          "council_admin_results"
+        );
+
+      if (error) {
+        console.error(
+          "Results error:",
+          error
+        );
+
+        displayMessage(
+          "resultsMessage",
+          "Unable to load results: " +
+          error.message,
+          "error"
+        );
+
+        return;
+      }
+
+      const results = data || [];
+
+      for (const poll of polls) {
+        const card =
+          document.createElement("article");
+
+        card.className = "poll-card";
+
+        const status =
+          document.createElement("span");
+
+        status.className = "status";
+
+        status.textContent =
+          getPollState(poll);
+
+        const title =
+          document.createElement("h3");
+
+        title.textContent =
+          poll.title;
+
+        const options = pollOptions.filter(
+          option =>
+            option.poll_id === poll.id
+        );
+
+        const pollResults =
+          options.map(option => {
+            const result = results.find(
+              row =>
+                row.poll_id === poll.id &&
+                row.option_id === option.id
+            );
+
+            const idea = ideas.find(
+              item =>
+                item.id === option.idea_id
+            );
+
+            return {
+              ideaId: option.idea_id,
+
+              text: idea
+                ? idea.idea
+                : "Idea unavailable",
+
+              votes: Number(
+                result?.vote_count || 0
+              )
+            };
+          });
+
+        const total = pollResults.reduce(
+          (sum, item) =>
+            sum + item.votes,
+          0
+        );
+
+        const highestVotes = Math.max(
+          0,
+          ...pollResults.map(
+            item => item.votes
+          )
+        );
+
+        card.append(
+          status,
+          title
+        );
+
+        for (const item of pollResults) {
+          const percentage = total > 0
+            ? (item.votes / total) * 100
+            : 0;
+
+          const optionBox =
+            document.createElement("div");
+
+          optionBox.className =
+            "result-option";
+
+          const heading =
+            document.createElement("div");
+
+          heading.className =
+            "result-heading";
+
+          const name =
+            document.createElement("span");
+
+          name.className =
+            "result-name";
+
+          name.textContent =
+            formatIdeaId(item.ideaId) +
+            " — " + item.text;
+
+          const count =
+            document.createElement("span");
+
+          count.className =
+            "result-count";
+
+          count.textContent =
+            item.votes +
+            (
+              item.votes === 1
+                ? " vote"
+                : " votes"
+            ) +
+            " · " +
+            percentage.toFixed(1) +
+            "%";
+
+          heading.append(
+            name,
+            count
+          );
+
+          const track =
+            document.createElement("div");
+
+          track.className =
+            "result-track";
+
+          const fill =
+            document.createElement("div");
+
+          fill.className =
+            "result-fill";
+
+          fill.style.width =
+            percentage + "%";
+
+          track.appendChild(fill);
+
+          optionBox.append(
+            heading,
+            track
+          );
+
+          const finished =
+            poll.published &&
+            Date.now() >=
+              Date.parse(poll.ends_at);
+
+          if (
+            finished &&
+            total > 0 &&
+            item.votes === highestVotes
+          ) {
+            const winner =
+              document.createElement("p");
+
+            winner.className =
+              "result-winner";
+
+            const tied =
+              pollResults.filter(
+                entry =>
+                  entry.votes === highestVotes
+              ).length > 1;
+
+            winner.textContent = tied
+              ? "Tied for first place"
+              : "Winning idea";
+
+            optionBox.appendChild(
+              winner
+            );
+          }
+
+          card.appendChild(
+            optionBox
+          );
+        }
+
+        const totalText =
+          document.createElement("p");
+
+        totalText.className =
+          "result-total";
+
+        totalText.textContent =
+          total +
+          (
+            total === 1
+              ? " total vote"
+              : " total votes"
+          );
+
+        card.appendChild(
+          totalText
+        );
+
+        container.appendChild(
+          card
+        );
+      }
+    }
+
+    /* ============================
        REFRESH DASHBOARD
     ============================ */
 
@@ -1330,10 +1980,13 @@
       try {
         await loadIdeas();
         await loadPolls();
+        await loadResults();
+
       } catch (error) {
         displayMessage(
           "pollMessage",
-          "Unable to load dashboard: " + error.message,
+          "Unable to load dashboard: " +
+          error.message,
           "error"
         );
       }
@@ -1349,6 +2002,7 @@
     ============================ */
 
     checkAdmin();
+
   </script>
 </body>
 </html>
