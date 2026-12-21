@@ -1,1 +1,1354 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c14">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Council Control Room | The Parlor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0c14;
+      --surface: #151625;
+      --surface2: #1d1b30;
+      --purple: #a755f7;
+      --light: #c48cff;
+      --text: #f8f4ef;
+      --muted: #b8b4c5;
+      --border: rgba(248,244,239,.14);
+      --danger: #ffaaa9;
+      --green: #a1e5b7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: Cinzel, Georgia, serif;
+    }
+
+    a { color: var(--light); }
+
+    button, input, textarea { font: inherit; }
+
+    button { cursor: pointer; }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--light);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(12,12,20,.96);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand span { color: var(--light); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .nav-right a {
+      text-decoration: none;
+      font-size: .85rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 72px 0 42px;
+      background: radial-gradient(
+        ellipse at 50% 0%,
+        rgba(167,85,247,.22),
+        transparent 70%
+      );
+    }
+
+    .eyebrow {
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      color: var(--light);
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin: 16px 0;
+    }
+
+    h1 span, h2 span {
+      color: var(--light);
+    }
+
+    .subtitle {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.7rem;
+      font-style: italic;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 26px;
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      margin: 0 0 16px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .hidden { display: none !important; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: .88rem;
+      margin: 14px 0 8px;
+    }
+
+    input:not([type="checkbox"]),
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid rgba(196,140,255,.32);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--purple);
+      background: var(--purple);
+      color: white;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-weight: 700;
+      min-height: 44px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--light);
+      color: var(--bg);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--light);
+    }
+
+    .btn-small {
+      min-height: 36px;
+      padding: 7px 15px;
+      font-size: .8rem;
+    }
+
+    .login-card {
+      max-width: 470px;
+      margin: 0 auto 80px;
+    }
+
+    .message {
+      margin-top: 16px;
+      min-height: 22px;
+      color: var(--light);
+      overflow-wrap: anywhere;
+      font-size: .9rem;
+    }
+
+    .message.error { color: var(--danger); }
+    .message.success { color: var(--green); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--light);
+    }
+
+    .stat span {
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .section-label {
+      color: var(--light);
+      font-size: .75rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .idea-toolbar {
+      margin-top: 22px;
+      margin-bottom: 14px;
+    }
+
+    .idea-list {
+      max-height: 430px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+    }
+
+    .idea-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .idea-row:last-child {
+      border-bottom: 0;
+    }
+
+    .idea-row:hover {
+      background: rgba(167,85,247,.07);
+    }
+
+    .idea-row input {
+      margin-top: 5px;
+      accent-color: var(--purple);
+    }
+
+    .idea-content {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: .9rem;
+    }
+
+    .idea-id {
+      display: block;
+      color: var(--light);
+      font-weight: 800;
+      font-size: .8rem;
+      margin-bottom: 4px;
+    }
+
+    .selected-count {
+      color: var(--light);
+      font-size: .85rem;
+      margin-top: 10px;
+    }
+
+    .poll-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .poll-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 19px;
+    }
+
+    .poll-card h3 {
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+
+    .poll-meta {
+      color: var(--muted);
+      font-size: .8rem;
+      margin: 5px 0;
+    }
+
+    .poll-options {
+      margin: 12px 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    .poll-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-bottom: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(196,140,255,.13);
+      color: var(--light);
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding: 28px;
+      font-size: .85rem;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 750px) {
+      .stats { grid-template-columns: 1fr 1fr 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+
+    @media (max-width: 500px) {
+      .stats { gap: 7px; }
+      .stat { padding: 13px 6px; }
+      .stat strong { font-size: 1.5rem; }
+      .stat span { font-size: .68rem; }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+  <header>
+    <nav class="container nav">
+      <a class="brand"
+         href="https://klawdiatv.github.io/The-Parlor-Council/">
+        THE <span>PARLOR</span> COUNCIL
+      </a>
+
+      <div class="nav-right">
+        <a href="https://klawdiatv.github.io/The-Parlor-Council/">
+          Back to The Council
+        </a>
+        <button id="signOutBtn"
+                class="btn btn-small btn-outline hidden"
+                type="button">
+          Sign Out
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="eyebrow">Private Council Administration</div>
+      <h1>COUNCIL <span>CONTROL ROOM</span></h1>
+      <p class="subtitle">
+        Your community's ideas. Your questionable decisions.
+      </p>
+    </section>
+
+    <div class="container">
+
+      <!-- LOGIN -->
+      <section id="loginSection" class="card login-card">
+        <h2>Admin Login</h2>
+        <p class="muted">
+          Sign in with your authorized Supabase admin account.
+        </p>
+
+        <form id="loginForm">
+          <label for="email">Email</label>
+          <input id="email"
+                 type="email"
+                 autocomplete="username"
+                 required>
+
+          <label for="password">Password</label>
+          <input id="password"
+                 type="password"
+                 autocomplete="current-password"
+                 required>
+
+          <div style="margin-top:22px">
+            <button id="loginBtn" class="btn" type="submit">
+              Sign In
+            </button>
+          </div>
+        </form>
+
+        <div id="loginMessage"
+             class="message"
+             role="status"></div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <div id="dashboard" class="hidden">
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="totalIdeas">0</strong>
+            <span>Community Ideas</span>
+          </div>
+          <div class="stat">
+            <strong id="activePolls">0</strong>
+            <span>Open Polls</span>
+          </div>
+          <div class="stat">
+            <strong id="totalPolls">0</strong>
+            <span>Total Polls</span>
+          </div>
+        </div>
+
+        <!-- CREATE -->
+        <section class="card">
+          <div class="section-label">01 / Poll Creator</div>
+          <h2>Create a <span>New Vote</span></h2>
+
+          <p class="muted">
+            Choose at least two community ideas, set the
+            voting dates, and save a draft. You can publish
+            the poll when you're ready.
+          </p>
+
+          <form id="pollForm">
+            <label for="pollTitle">Poll Title</label>
+            <input id="pollTitle"
+                   maxlength="150"
+                   placeholder="Which challenge should we try next?"
+                   required>
+
+            <label for="pollDescription">
+              Description (optional)
+            </label>
+            <textarea id="pollDescription"
+                      maxlength="1000"
+                      placeholder="What are we voting on?"></textarea>
+
+            <div class="two-col">
+              <div>
+                <label for="pollStart">
+                  Voting Starts (Romania time)
+                </label>
+                <input id="pollStart"
+                       type="datetime-local"
+                       required>
+              </div>
+
+              <div>
+                <label for="pollEnd">
+                  Voting Ends (Romania time)
+                </label>
+                <input id="pollEnd"
+                       type="datetime-local"
+                       required>
+              </div>
+            </div>
+
+            <div class="idea-toolbar">
+              <label for="ideaSearch">
+                Select Community Ideas
+              </label>
+              <input id="ideaSearch"
+                     type="search"
+                     placeholder="Search idea text or #001...">
+            </div>
+
+            <div id="ideaList" class="idea-list">
+              <p class="muted" style="padding:18px">
+                Loading ideas...
+              </p>
+            </div>
+
+            <p id="selectedCount" class="selected-count">
+              0 ideas selected
+            </p>
+
+            <button id="createPollBtn"
+                    class="btn"
+                    type="submit">
+              Save Poll as Draft
+            </button>
+          </form>
+
+          <div id="createMessage"
+               class="message"
+               role="status"></div>
+        </section>
+
+        <!-- POLL MANAGEMENT -->
+        <section class="card">
+          <div class="section-label">02 / Poll Management</div>
+          <h2>Manage <span>Polls</span></h2>
+
+          <p class="muted">
+            Review saved drafts, publish polls, and close
+            voting when necessary. Published poll choices
+            should remain unchanged.
+          </p>
+
+          <button id="refreshBtn"
+                  class="btn btn-small btn-outline"
+                  type="button">
+            Refresh Polls
+          </button>
+
+          <div id="pollList"
+               class="poll-list"
+               style="margin-top:20px">
+            <p class="muted">Loading polls...</p>
+          </div>
+
+          <div id="pollMessage"
+               class="message"
+               role="status"></div>
+        </section>
+
+        <!-- RESULTS NOTICE -->
+        <section class="card">
+          <div class="section-label">03 / Results</div>
+          <h2>Voting <span>Results</span></h2>
+
+          <p class="muted">
+            Results will be added through a protected
+            server endpoint. Individual voter identifiers
+            will never be displayed here.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    The Parlor Council · Private Admin Panel · KlawdiaTV
+  </footer>
+
+  <script>
+    /* ============================
+       SUPABASE CONFIGURATION
+    ============================ */
+
+    const SUPABASE_URL =
+      "https://smuffthpcduletehvmis.supabase.co";
+
+    // Public publishable key only.
+    // Never place a service-role key here.
+    const SUPABASE_KEY =
+      "sb_publishable_px25_MjF01LvE8L-eqOG6Q_7iVFnv_2";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const $ = id => document.getElementById(id);
+
+    let ideas = [];
+    let polls = [];
+    let pollOptions = [];
+    let selectedIdeaIds = new Set();
+    let authorized = false;
+
+    const PAGE_SIZE = 500;
+
+    function displayMessage(id, text, type = "") {
+      const element = $(id);
+      element.textContent = text;
+      element.className = "message " + type;
+    }
+
+    function formatIdeaId(id) {
+      return "IDEA #" + String(id).padStart(3, "0");
+    }
+
+    function setLoggedOut(message = "") {
+      authorized = false;
+      $("dashboard").classList.add("hidden");
+      $("signOutBtn").classList.add("hidden");
+      $("loginSection").classList.remove("hidden");
+      displayMessage("loginMessage", message);
+    }
+
+    function setLoggedIn() {
+      authorized = true;
+      $("loginSection").classList.add("hidden");
+      $("dashboard").classList.remove("hidden");
+      $("signOutBtn").classList.remove("hidden");
+    }
+
+    /* ============================
+       VERIFY ADMIN ACCOUNT
+    ============================ */
+
+    async function checkAdmin() {
+      const { data: userData, error: userError } =
+        await db.auth.getUser();
+
+      if (userError || !userData.user) {
+        setLoggedOut();
+        return;
+      }
+
+      const { data, error } = await db
+        .from("council_admins")
+        .select("user_id")
+        .eq("user_id", userData.user.id)
+        .maybeSingle();
+
+      if (error || !data) {
+        setLoggedOut(
+          "This account is not authorized to manage the Council."
+        );
+        return;
+      }
+
+      setLoggedIn();
+      await refreshAll();
+    }
+
+    /* ============================
+       LOGIN AND LOGOUT
+    ============================ */
+
+    $("loginForm").addEventListener(
+      "submit",
+      async event => {
+        event.preventDefault();
+
+        $("loginBtn").disabled = true;
+        displayMessage(
+          "loginMessage",
+          "Signing in..."
+        );
+
+        try {
+          const { error } =
+            await db.auth.signInWithPassword({
+              email: $("email").value.trim(),
+              password: $("password").value
+            });
+
+          if (error) throw error;
+
+          $("password").value = "";
+          await checkAdmin();
+
+        } catch (error) {
+          displayMessage(
+            "loginMessage",
+            error.message || "Sign in failed.",
+            "error"
+          );
+        } finally {
+          $("loginBtn").disabled = false;
+        }
+      }
+    );
+
+    $("signOutBtn").addEventListener(
+      "click",
+      async () => {
+        await db.auth.signOut();
+        ideas = [];
+        polls = [];
+        pollOptions = [];
+        selectedIdeaIds.clear();
+        setLoggedOut("You have signed out.");
+      }
+    );
+
+    /* ============================
+       LOAD ALL IDEAS
+    ============================ */
+
+    async function loadIdeas() {
+      const results = [];
+      let from = 0;
+
+      while (true) {
+        const { data, error } = await db
+          .from("council_ideas")
+          .select("id, idea, created_at")
+          .order("id", { ascending: false })
+          .range(from, from + PAGE_SIZE - 1);
+
+        if (error) throw error;
+
+        results.push(...(data || []));
+
+        if (!data || data.length < PAGE_SIZE) break;
+
+        from += PAGE_SIZE;
+      }
+
+      ideas = results;
+      $("totalIdeas").textContent = ideas.length;
+      renderIdeas();
+    }
+
+    /* ============================
+       SEARCHABLE IDEA SELECTION
+    ============================ */
+
+    function renderIdeas() {
+      const list = $("ideaList");
+      list.replaceChildren();
+
+      const query = $("ideaSearch")
+        .value.trim().toLowerCase()
+        .replace(/^#/, "");
+
+      const filtered = ideas.filter(item => {
+        const id = String(item.id);
+        const label = formatIdeaId(item.id).toLowerCase();
+
+        return (
+          !query ||
+          item.idea.toLowerCase().includes(query) ||
+          id.includes(query) ||
+          label.includes(query)
+        );
+      });
+
+      if (!filtered.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.style.padding = "18px";
+        empty.textContent = ideas.length
+          ? "No ideas match your search."
+          : "No ideas yet. The official board opens in January 2027.";
+
+        list.appendChild(empty);
+      }
+
+      for (const item of filtered) {
+        const row = document.createElement("label");
+        row.className = "idea-row";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = selectedIdeaIds.has(item.id);
+
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) {
+            selectedIdeaIds.add(item.id);
+          } else {
+            selectedIdeaIds.delete(item.id);
+          }
+          updateSelectedCount();
+        });
+
+        const content = document.createElement("span");
+        content.className = "idea-content";
+
+        const number = document.createElement("span");
+        number.className = "idea-id";
+        number.textContent = formatIdeaId(item.id);
+
+        const description = document.createElement("span");
+        description.textContent = item.idea;
+
+        content.append(number, description);
+        row.append(checkbox, content);
+        list.appendChild(row);
+      }
+
+      updateSelectedCount();
+    }
+
+    function updateSelectedCount() {
+      const count = selectedIdeaIds.size;
+      $("selectedCount").textContent =
+        count + (count === 1
+          ? " idea selected"
+          : " ideas selected");
+    }
+
+    $("ideaSearch").addEventListener(
+      "input",
+      renderIdeas
+    );
+
+    /* ============================
+       DATE CONVERSION
+       datetime-local = Romanian local time
+    ============================ */
+
+    function romanianDateToISO(value) {
+      if (!value) {
+        throw new Error("Please choose both voting dates.");
+      }
+
+      const [datePart, timePart] = value.split("T");
+      const [year, month, day] =
+        datePart.split("-").map(Number);
+      const [hour, minute] =
+        timePart.split(":").map(Number);
+
+      if (
+        !year || !month || !day ||
+        !Number.isInteger(hour) ||
+        !Number.isInteger(minute)
+      ) {
+        throw new Error("Invalid voting date.");
+      }
+
+      // Find the UTC instant that corresponds to
+      // the selected wall-clock time in Bucharest.
+      const desired = Date.UTC(
+        year, month - 1, day, hour, minute
+      );
+
+      const formatter = new Intl.DateTimeFormat(
+        "en-GB",
+        {
+          timeZone: "Europe/Bucharest",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23"
+        }
+      );
+
+      let result = desired;
+
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const parts = formatter.formatToParts(
+          new Date(result)
+        );
+
+        const read = type => Number(
+          parts.find(part => part.type === type).value
+        );
+
+        const displayed = Date.UTC(
+          read("year"),
+          read("month") - 1,
+          read("day"),
+          read("hour"),
+          read("minute")
+        );
+
+        const correction = desired - displayed;
+        if (correction === 0) break;
+
+        result += correction;
+      }
+
+      // Reject nonexistent times during DST changes.
+      const finalParts = formatter.formatToParts(
+        new Date(result)
+      );
+
+      const readFinal = type => Number(
+        finalParts.find(part => part.type === type).value
+      );
+
+      const finalLocal = Date.UTC(
+        readFinal("year"),
+        readFinal("month") - 1,
+        readFinal("day"),
+        readFinal("hour"),
+        readFinal("minute")
+      );
+
+      if (finalLocal !== desired) {
+        throw new Error(
+          "This local time is invalid due to a clock change."
+        );
+      }
+
+      return new Date(result).toISOString();
+    }
+
+    function formatDate(value) {
+      return new Intl.DateTimeFormat(
+        "en-GB",
+        {
+          timeZone: "Europe/Bucharest",
+          dateStyle: "medium",
+          timeStyle: "short"
+        }
+      ).format(new Date(value));
+    }
+
+    /* ============================
+       CREATE DRAFT POLL
+    ============================ */
+
+    $("pollForm").addEventListener(
+      "submit",
+      async event => {
+        event.preventDefault();
+
+        if (!authorized) return;
+
+        if (selectedIdeaIds.size < 2) {
+          displayMessage(
+            "createMessage",
+            "Please select at least two ideas.",
+            "error"
+          );
+          return;
+        }
+
+        const title = $("pollTitle").value.trim();
+        const description =
+          $("pollDescription").value.trim();
+
+        if (!title || title.length > 150) {
+          displayMessage(
+            "createMessage",
+            "Enter a poll title of 1–150 characters.",
+            "error"
+          );
+          return;
+        }
+
+        let start;
+        let end;
+
+        try {
+          start = romanianDateToISO(
+            $("pollStart").value
+          );
+          end = romanianDateToISO(
+            $("pollEnd").value
+          );
+        } catch (error) {
+          displayMessage(
+            "createMessage",
+            error.message,
+            "error"
+          );
+          return;
+        }
+
+        if (Date.parse(end) <= Date.parse(start)) {
+          displayMessage(
+            "createMessage",
+            "The closing date must be after the start date.",
+            "error"
+          );
+          return;
+        }
+
+        $("createPollBtn").disabled = true;
+        displayMessage(
+          "createMessage",
+          "Creating the draft poll..."
+        );
+
+        let createdPollId = null;
+
+        try {
+          const { data: newPoll, error: pollError } =
+            await db
+              .from("council_polls")
+              .insert({
+                title,
+                description: description || null,
+                starts_at: start,
+                ends_at: end,
+                published: false
+              })
+              .select("id")
+              .single();
+
+          if (pollError) throw pollError;
+
+          createdPollId = newPoll.id;
+
+          const options = Array.from(
+            selectedIdeaIds,
+            ideaId => ({
+              poll_id: createdPollId,
+              idea_id: ideaId
+            })
+          );
+
+          const { error: optionsError } = await db
+            .from("council_poll_options")
+            .insert(options);
+
+          if (optionsError) throw optionsError;
+
+          $("pollForm").reset();
+          selectedIdeaIds.clear();
+
+          displayMessage(
+            "createMessage",
+            "Draft saved successfully. Review it below before publishing.",
+            "success"
+          );
+
+          await refreshAll();
+
+        } catch (error) {
+          // A draft with no valid options must not be published.
+          // Try to clean up incomplete drafts.
+          if (createdPollId !== null) {
+            const { error: cleanupError } = await db
+              .from("council_polls")
+              .delete()
+              .eq("id", createdPollId)
+              .eq("published", false);
+
+            if (cleanupError) {
+              console.error(
+                "Draft cleanup failed:",
+                cleanupError
+              );
+            }
+          }
+
+          displayMessage(
+            "createMessage",
+            "Unable to create poll: " + error.message,
+            "error"
+          );
+        } finally {
+          $("createPollBtn").disabled = false;
+        }
+      }
+    );
+
+    /* ============================
+       LOAD POLLS AND OPTIONS
+    ============================ */
+
+    async function loadPolls() {
+      const [pollResult, optionResult] =
+        await Promise.all([
+          db
+            .from("council_polls")
+            .select(
+              "id, title, description, starts_at, ends_at, published, created_at"
+            )
+            .order("created_at", {
+              ascending: false
+            }),
+
+          db
+            .from("council_poll_options")
+            .select("id, poll_id, idea_id")
+        ]);
+
+      if (pollResult.error) throw pollResult.error;
+      if (optionResult.error) throw optionResult.error;
+
+      polls = pollResult.data || [];
+      pollOptions = optionResult.data || [];
+
+      const now = Date.now();
+
+      const openCount = polls.filter(
+        poll =>
+          poll.published &&
+          Date.parse(poll.starts_at) <= now &&
+          Date.parse(poll.ends_at) > now
+      ).length;
+
+      $("activePolls").textContent = openCount;
+      $("totalPolls").textContent = polls.length;
+
+      renderPolls();
+    }
+
+    function getPollState(poll) {
+      if (!poll.published) {
+        return "Draft / Unpublished";
+      }
+
+      const now = Date.now();
+
+      if (now < Date.parse(poll.starts_at)) {
+        return "Scheduled";
+      }
+
+      if (now >= Date.parse(poll.ends_at)) {
+        return "Finished";
+      }
+
+      return "Voting Open";
+    }
+
+    /* ============================
+       PUBLISH OR UNPUBLISH
+    ============================ */
+
+    async function changePublication(poll, publish) {
+      if (!authorized) return;
+
+      const options = pollOptions.filter(
+        item => item.poll_id === poll.id
+      );
+
+      if (publish && options.length < 2) {
+        displayMessage(
+          "pollMessage",
+          "A poll needs at least two options before publishing.",
+          "error"
+        );
+        return;
+      }
+
+      if (
+        publish &&
+        Date.parse(poll.ends_at) <= Date.now()
+      ) {
+        displayMessage(
+          "pollMessage",
+          "This poll's closing date has passed.",
+          "error"
+        );
+        return;
+      }
+
+      const action = publish
+        ? "publish"
+        : "unpublish";
+
+      if (!window.confirm(
+        `Are you sure you want to ${action} this poll?`
+      )) {
+        return;
+      }
+
+      displayMessage(
+        "pollMessage",
+        "Updating poll..."
+      );
+
+      const { error } = await db
+        .from("council_polls")
+        .update({
+          published: publish
+        })
+        .eq("id", poll.id);
+
+      if (error) {
+        displayMessage(
+          "pollMessage",
+          error.message,
+          "error"
+        );
+        return;
+      }
+
+      displayMessage(
+        "pollMessage",
+        "Poll updated successfully.",
+        "success"
+      );
+
+      await loadPolls();
+    }
+
+    /* ============================
+       RENDER POLL MANAGEMENT
+    ============================ */
+
+    function renderPolls() {
+      const list = $("pollList");
+      list.replaceChildren();
+
+      if (!polls.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent =
+          "No polls yet. Create your first draft above.";
+        list.appendChild(empty);
+        return;
+      }
+
+      for (const poll of polls) {
+        const card = document.createElement("article");
+        card.className = "poll-card";
+
+        const status = document.createElement("span");
+        status.className = "status";
+        status.textContent = getPollState(poll);
+
+        const title = document.createElement("h3");
+        title.textContent =
+          "POLL #" +
+          String(poll.id).padStart(3, "0") +
+          " — " + poll.title;
+
+        const dates = document.createElement("p");
+        dates.className = "poll-meta";
+        dates.textContent =
+          formatDate(poll.starts_at) +
+          " → " +
+          formatDate(poll.ends_at);
+
+        const options = pollOptions.filter(
+          item => item.poll_id === poll.id
+        );
+
+        const optionList = document.createElement("ul");
+        optionList.className = "poll-options";
+
+        for (const option of options) {
+          const item = document.createElement("li");
+
+          const idea = ideas.find(
+            entry => entry.id === option.idea_id
+          );
+
+          item.textContent = idea
+            ? formatIdeaId(idea.id) +
+              " — " + idea.idea
+            : formatIdeaId(option.idea_id);
+
+          optionList.appendChild(item);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "poll-actions";
+
+        const toggle = document.createElement("button");
+        toggle.className = "btn btn-small";
+
+        toggle.textContent = poll.published
+          ? "Unpublish Poll"
+          : "Publish Poll";
+
+        toggle.addEventListener(
+          "click",
+          () => changePublication(
+            poll,
+            !poll.published
+          )
+        );
+
+        if (
+          !poll.published &&
+          (
+            options.length < 2 ||
+            Date.parse(poll.ends_at) <= Date.now()
+          )
+        ) {
+          toggle.disabled = true;
+        }
+
+        actions.appendChild(toggle);
+
+        card.append(
+          status,
+          title,
+          dates,
+          optionList,
+          actions
+        );
+
+        list.appendChild(card);
+      }
+    }
+
+    /* ============================
+       REFRESH DASHBOARD
+    ============================ */
+
+    async function refreshAll() {
+      if (!authorized) return;
+
+      try {
+        await loadIdeas();
+        await loadPolls();
+      } catch (error) {
+        displayMessage(
+          "pollMessage",
+          "Unable to load dashboard: " + error.message,
+          "error"
+        );
+      }
+    }
+
+    $("refreshBtn").addEventListener(
+      "click",
+      refreshAll
+    );
+
+    /* ============================
+       INITIALIZE
+    ============================ */
+
+    checkAdmin();
+  </script>
+</body>
+</html>
