@@ -10,24 +10,30 @@
   <meta name="theme-color" content="#0c0c14">
 
   <meta name="description"
-        content="Suggest your next community event, gaming challenge or stream idea for The Parlor Council.">
+        content="Share your community ideas with The Parlor Council. Suggest challenges, gaming events and adventures.">
 
   <title>Suggest an Idea | The Parlor Council</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"
         rel="stylesheet">
 
   <style>
 
+    /* =========================
+       THEME
+    ========================= */
+
     :root {
       --bg: #0c0c14;
       --surface: #151625;
-      --surface2: #1a2340;
       --purple: #a755f7;
-      --light: #c48cff;
+      --purple-light: #c48cff;
       --text: #f8f4ef;
       --muted: #b8b4c5;
       --border: rgba(248,244,239,.14);
@@ -50,27 +56,24 @@
     }
 
     a {
-      color: var(--light);
+      color: var(--purple-light);
     }
 
     button, textarea {
       font: inherit;
     }
 
-    button {
-      cursor: pointer;
-    }
-
-    button:focus-visible,
     a:focus-visible,
-    textarea:focus-visible {
-      outline: 2px solid var(--light);
+    button:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--purple-light);
       outline-offset: 3px;
     }
 
     .container {
       width: min(1120px, calc(100% - 36px));
-      margin: auto;
+      margin: 0 auto;
     }
 
     /* =========================
@@ -104,7 +107,7 @@
     }
 
     .brand span {
-      color: var(--light);
+      color: var(--purple-light);
     }
 
     .nav-links {
@@ -124,7 +127,7 @@
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--light);
+      color: var(--purple-light);
     }
 
     .nav-links a.active {
@@ -137,7 +140,7 @@
 
     .hero {
       text-align: center;
-      padding: 95px 0 65px;
+      padding: 90px 0 60px;
       background:
         radial-gradient(
           ellipse at 50% 10%,
@@ -147,7 +150,7 @@
     }
 
     .eyebrow {
-      color: var(--light);
+      color: var(--purple-light);
       font-size: .76rem;
       letter-spacing: .16em;
       font-weight: 800;
@@ -166,7 +169,7 @@
 
     h1 span,
     h2 span {
-      color: var(--light);
+      color: var(--purple-light);
     }
 
     .subtitle {
@@ -190,7 +193,7 @@
 
     .form-card {
       max-width: 820px;
-      margin: 0 auto 85px;
+      margin: 0 auto 80px;
       padding: 32px;
       border-radius: 22px;
       border: 1px solid rgba(196,140,255,.25);
@@ -198,8 +201,7 @@
     }
 
     .form-title {
-      margin: 0 0 20px;
-      font-family: Cinzel, Georgia, serif;
+      margin: 0 0 18px;
       font-size: 1.12rem;
     }
 
@@ -226,6 +228,11 @@
 
     textarea::placeholder {
       color: #888499;
+    }
+
+    textarea:disabled {
+      opacity: .5;
+      cursor: not-allowed;
     }
 
     .form-footer {
@@ -257,12 +264,13 @@
       padding: 13px 28px;
       min-height: 46px;
       font-weight: 700;
+      cursor: pointer;
       transition: background .2s;
     }
 
     .add-button:hover:not(:disabled) {
-      background: var(--light);
-      border-color: var(--light);
+      background: var(--purple-light);
+      border-color: var(--purple-light);
       color: var(--bg);
     }
 
@@ -278,9 +286,9 @@
     }
 
     .message {
-      margin-top: 17px;
+      margin-top: 16px;
       min-height: 22px;
-      color: var(--light);
+      color: var(--purple-light);
       font-size: .88rem;
     }
 
@@ -289,11 +297,41 @@
     }
 
     /* =========================
-       IDEA BOARD
+       JANUARY LAUNCH NOTICE
+    ========================= */
+
+    .launch-notice {
+      display: none;
+      padding: 28px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(196,140,255,.3);
+      border-radius: 16px;
+      background: rgba(167,85,247,.09);
+      text-align: center;
+    }
+
+    .launch-notice.visible {
+      display: block;
+    }
+
+    .launch-notice h3 {
+      color: var(--purple-light);
+      font-size: 1.1rem;
+      margin: 0 0 10px;
+    }
+
+    .launch-notice p {
+      color: var(--muted);
+      margin: 0;
+      font-size: .9rem;
+    }
+
+    /* =========================
+       CURRENT MONTH BOARD
     ========================= */
 
     .board-section {
-      padding-bottom: 100px;
+      padding-bottom: 80px;
     }
 
     .board-heading {
@@ -308,9 +346,23 @@
 
     .board-heading p {
       max-width: 650px;
-      margin: auto;
+      margin: 0 auto;
       color: var(--muted);
       font-size: .93rem;
+    }
+
+    .month-label {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 17px;
+      border: 1px solid rgba(196,140,255,.35);
+      border-radius: 999px;
+      background: rgba(167,85,247,.09);
+      color: var(--purple-light);
+      font-weight: 700;
+      font-size: .8rem;
     }
 
     .board {
@@ -332,7 +384,7 @@
       flex-direction: column;
       background: #f7e6a5;
       color: #382b19;
-      padding: 26px 23px;
+      padding: 24px;
       border-radius: 3px;
       min-height: 190px;
       box-shadow: 5px 8px 0 rgba(0,0,0,.2);
@@ -359,10 +411,24 @@
       transform: rotate(0deg) translateY(-4px);
     }
 
+    .note-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .idea-number {
+      font-family: Cinzel, Georgia, serif;
+      font-size: .79rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      color: #554122;
+    }
+
     .pin {
-      font-size: 1.25rem;
-      text-align: center;
-      margin-bottom: 14px;
+      font-size: 1.2rem;
     }
 
     .note-text {
@@ -381,13 +447,13 @@
     }
 
     /* =========================
-       EMPTY STATE
+       EMPTY STATES
     ========================= */
 
     .empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 50px 25px;
+      padding: 48px 25px;
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: 20px;
@@ -401,9 +467,95 @@
     }
 
     .empty h3 {
-      color: var(--light);
+      color: var(--purple-light);
       font-size: 1.1rem;
       margin: 0 0 10px;
+    }
+
+    .empty p {
+      margin: 0;
+    }
+
+    /* =========================
+       MONTHLY ARCHIVES
+    ========================= */
+
+    .archive-section {
+      padding: 65px 0 100px;
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,.015);
+    }
+
+    .archive-list {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      gap: 15px;
+    }
+
+    .archive-folder {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .archive-folder summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 25px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .archive-folder summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .archive-folder summary:hover {
+      background: rgba(167,85,247,.08);
+    }
+
+    .folder-name {
+      font-family: Cinzel, Georgia, serif;
+      color: var(--purple-light);
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .folder-count {
+      color: var(--muted);
+      font-size: .81rem;
+      margin-left: auto;
+    }
+
+    .folder-arrow {
+      color: var(--purple-light);
+      transition: transform .2s;
+    }
+
+    .archive-folder[open] .folder-arrow {
+      transform: rotate(180deg);
+    }
+
+    .archive-content {
+      border-top: 1px solid var(--border);
+      padding: 28px 25px 35px;
+    }
+
+    .archive-note {
+      min-height: 160px;
+    }
+
+    .archive-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 35px 20px;
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      font-size: .9rem;
     }
 
     /* =========================
@@ -431,6 +583,7 @@
     ========================= */
 
     @media (max-width: 1000px) {
+
       .nav {
         flex-direction: column;
         padding: 16px 0;
@@ -442,12 +595,14 @@
     }
 
     @media (max-width: 850px) {
+
       .board {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 550px) {
+
       .container {
         width: calc(100% - 28px);
       }
@@ -471,15 +626,25 @@
       .note {
         transform: none !important;
       }
+
+      .archive-folder summary {
+        padding: 17px;
+      }
+
+      .archive-content {
+        padding: 20px 15px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
 
       .note,
-      .add-button {
+      .add-button,
+      .folder-arrow {
         transition: none;
       }
 
@@ -490,7 +655,7 @@
 
   </style>
 
-  <!-- SUPABASE JAVASCRIPT LIBRARY -->
+  <!-- SUPABASE LIBRARY -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -573,7 +738,8 @@
           game idea, or something wonderfully
           ridiculous in mind?
 
-          Write it below and add it to the board!
+          Add it to the board and help shape
+          our future adventures!
         </p>
 
       </div>
@@ -581,12 +747,28 @@
     </section>
 
     <!-- =========================
-         IDEA SUBMISSION FORM
+         SUBMISSION FORM
     ========================= -->
 
     <section class="container">
 
       <div class="form-card">
+
+        <div id="launchNotice"
+             class="launch-notice"
+             role="status">
+
+          <h3>Coming January 2027!</h3>
+
+          <p>
+            The Parlor Council Idea Board officially
+            opens on January 1, 2027.
+
+            Get your best, worst, and most
+            questionable ideas ready!
+          </p>
+
+        </div>
 
         <h2 class="form-title">
           Got Something in Mind?
@@ -624,14 +806,13 @@
             Maximum 500 characters.
             Submitted ideas appear publicly.
             Please respect The Parlor community rules.
-            Voting will take place separately.
+            Voting takes place separately.
           </p>
 
-          <div
-            id="message"
-            class="message"
-            role="status"
-            aria-live="polite">
+          <div id="message"
+               class="message"
+               role="status"
+               aria-live="polite">
           </div>
 
         </form>
@@ -641,7 +822,7 @@
     </section>
 
     <!-- =========================
-         COMMUNITY IDEA BOARD
+         CURRENT MONTH'S IDEAS
     ========================= -->
 
     <section class="container board-section"
@@ -658,20 +839,67 @@
         </h2>
 
         <p>
-          Your ideas, one sticky note at a time.
-          The community will help decide
-          which ones become future adventures.
+          A fresh board every month.
+          Share your suggestions and see what
+          the community dreams up next.
         </p>
+
+        <div id="currentMonthLabel"
+             class="month-label">
+          January 2027
+        </div>
 
       </div>
 
-      <div
-        id="board"
-        class="board"
-        aria-live="polite">
+      <div id="board"
+           class="board"
+           aria-live="polite">
 
         <div class="empty">
           Loading community ideas...
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         MONTHLY ARCHIVE
+    ========================= -->
+
+    <section class="archive-section"
+             id="archive">
+
+      <div class="container">
+
+        <div class="board-heading">
+
+          <div class="eyebrow">
+            PREVIOUS SUGGESTIONS
+          </div>
+
+          <h2>
+            The <span>Idea Archive</span>
+          </h2>
+
+          <p>
+            Every month brings new ideas,
+            but the old ones don't disappear.
+
+            Explore previous months and revisit
+            the community's suggestions.
+          </p>
+
+        </div>
+
+        <div id="archiveList"
+             class="archive-list">
+
+          <div class="archive-empty">
+            The first archive will appear
+            after January 2027.
+          </div>
+
         </div>
 
       </div>
@@ -694,7 +922,9 @@
       <a href="https://klawdiatv.github.io/The-Parlor-Council/">
         Back to The Council
       </a>
+
       ·
+
       <a href="https://klawdiatv.github.io/Events/">
         All Events
       </a>
@@ -731,7 +961,19 @@
       : null;
 
     /* =========================
-       ELEMENTS
+       SETTINGS
+    ========================= */
+
+    const TIMEZONE = "Europe/Bucharest";
+
+    const LAUNCH_MONTH = "2027-01";
+
+    const MAX_IDEA_LENGTH = 500;
+
+    const PAGE_SIZE = 500;
+
+    /* =========================
+       HTML ELEMENTS
     ========================= */
 
     const form =
@@ -752,14 +994,90 @@
     const board =
       document.getElementById("board");
 
-    let ideas = [];
+    const archiveList =
+      document.getElementById("archiveList");
+
+    const currentMonthLabel =
+      document.getElementById("currentMonthLabel");
+
+    const launchNotice =
+      document.getElementById("launchNotice");
+
+    let allIdeas = [];
     let submitting = false;
+    let loaded = false;
+    let loading = false;
+    let displayedMonth = "";
 
     /* =========================
-       DISPLAY MESSAGES
+       ROMANIAN CALENDAR DATE
     ========================= */
 
-    function showMessage(text, isError = false) {
+    function getRomanianMonthKey(date) {
+
+      const parts =
+        new Intl.DateTimeFormat(
+          "en-GB",
+          {
+            timeZone: TIMEZONE,
+            year: "numeric",
+            month: "2-digit"
+          }
+        ).formatToParts(date);
+
+      const year = parts.find(
+        part => part.type === "year"
+      ).value;
+
+      const month = parts.find(
+        part => part.type === "month"
+      ).value;
+
+      return year + "-" + month;
+    }
+
+    function getCurrentMonthKey() {
+      return getRomanianMonthKey(new Date());
+    }
+
+    function getMonthName(monthKey) {
+
+      const [year, month] =
+        monthKey.split("-").map(Number);
+
+      const date = new Date(
+        Date.UTC(year, month - 1, 15, 12)
+      );
+
+      return new Intl.DateTimeFormat(
+        "en-GB",
+        {
+          timeZone: "UTC",
+          month: "long",
+          year: "numeric"
+        }
+      ).format(date);
+    }
+
+    function hasLaunched() {
+      return getCurrentMonthKey() >= LAUNCH_MONTH;
+    }
+
+    function getIdeaMonth(item) {
+      return getRomanianMonthKey(
+        new Date(item.created_at)
+      );
+    }
+
+    /* =========================
+       MESSAGES
+    ========================= */
+
+    function showMessage(
+      text,
+      isError = false
+    ) {
+
       message.textContent = text;
 
       message.classList.toggle(
@@ -769,22 +1087,47 @@
     }
 
     /* =========================
+       LAUNCH STATE
+    ========================= */
+
+    function updateLaunchState() {
+
+      const launched = hasLaunched();
+
+      launchNotice.classList.toggle(
+        "visible",
+        !launched
+      );
+
+      input.disabled = !launched || !configured;
+
+      input.placeholder = launched
+        ? "Tell us what you think we should do next..."
+        : "Idea submissions open January 1, 2027.";
+
+      updateCounter();
+    }
+
+    /* =========================
        CHARACTER COUNTER
     ========================= */
 
     function updateCounter() {
+
       const length = input.value.length;
 
       counter.textContent =
-        length + " / 500 characters";
+        length + " / " +
+        MAX_IDEA_LENGTH + " characters";
 
       counter.classList.toggle(
         "limit",
-        length >= 500
+        length >= MAX_IDEA_LENGTH
       );
 
       button.disabled =
         !configured ||
+        !hasLaunched() ||
         submitting ||
         !input.value.trim();
     }
@@ -795,30 +1138,61 @@
     );
 
     /* =========================
+       PERMANENT IDEA NUMBER
+    ========================= */
+
+    function formatIdeaNumber(id) {
+
+      return "IDEA #" +
+        String(id).padStart(3, "0");
+    }
+
+    /* =========================
        CREATE STICKY NOTE
     ========================= */
 
-    function createNote(item) {
+    function createNote(item, archived = false) {
 
       const note =
         document.createElement("article");
 
-      note.className = "note";
+      note.className =
+        archived
+          ? "note archive-note"
+          : "note";
+
+      const header =
+        document.createElement("div");
+
+      header.className = "note-header";
+
+      const number =
+        document.createElement("span");
+
+      number.className = "idea-number";
+
+      number.textContent =
+        formatIdeaNumber(item.id);
 
       const pin =
-        document.createElement("div");
+        document.createElement("span");
 
       pin.className = "pin";
       pin.textContent = "📌";
       pin.setAttribute("aria-hidden", "true");
+
+      header.append(
+        number,
+        pin
+      );
 
       const content =
         document.createElement("div");
 
       content.className = "note-text";
 
-      // Text is displayed safely.
-      // Submitted HTML is never executed.
+      // Display text safely:
+      // never interpret user ideas as HTML.
 
       content.textContent = item.idea;
 
@@ -827,10 +1201,12 @@
 
       meta.className = "note-meta";
 
-      meta.textContent = "Community suggestion";
+      meta.textContent = archived
+        ? "Archived community suggestion"
+        : "Community suggestion";
 
       note.append(
-        pin,
+        header,
         content,
         meta
       );
@@ -839,7 +1215,7 @@
     }
 
     /* =========================
-       EMPTY BOARD MESSAGE
+       EMPTY MESSAGE
     ========================= */
 
     function createEmptyMessage(
@@ -878,18 +1254,68 @@
     }
 
     /* =========================
-       RENDER IDEA BOARD
+       SORT IDEAS
     ========================= */
 
-    function renderBoard() {
+    function sortNewestFirst(items) {
+
+      return [...items].sort((a, b) => {
+
+        const dateDifference =
+          new Date(b.created_at) -
+          new Date(a.created_at);
+
+        if (dateDifference !== 0) {
+          return dateDifference;
+        }
+
+        return Number(b.id) - Number(a.id);
+
+      });
+    }
+
+    /* =========================
+       CURRENT MONTH
+    ========================= */
+
+    function renderCurrentBoard() {
 
       board.replaceChildren();
 
-      if (!ideas.length) {
+      const currentMonth =
+        getCurrentMonthKey();
+
+      const visibleMonth =
+        currentMonth < LAUNCH_MONTH
+          ? LAUNCH_MONTH
+          : currentMonth;
+
+      currentMonthLabel.textContent =
+        getMonthName(visibleMonth);
+
+      if (!hasLaunched()) {
 
         board.appendChild(
           createEmptyMessage(
-            "No Ideas Yet",
+            "Opening January 2027",
+            "The first official community Idea Board launches on January 1, 2027."
+          )
+        );
+
+        return;
+      }
+
+      const currentIdeas = sortNewestFirst(
+        allIdeas.filter(item => {
+          return getIdeaMonth(item) === currentMonth;
+        })
+      );
+
+      if (!currentIdeas.length) {
+
+        board.appendChild(
+          createEmptyMessage(
+            "No Ideas Yet This Month",
             "Be the first to suggest something!"
           )
         );
@@ -897,79 +1323,238 @@
         return;
       }
 
-      ideas.forEach(item => {
-
+      currentIdeas.forEach(item => {
         board.appendChild(
           createNote(item)
         );
+      });
+    }
+
+    /* =========================
+       MONTHLY ARCHIVES
+    ========================= */
+
+    function renderArchive() {
+
+      archiveList.replaceChildren();
+
+      const currentMonth =
+        getCurrentMonthKey();
+
+      const archiveGroups = {};
+
+      allIdeas.forEach(item => {
+
+        const month =
+          getIdeaMonth(item);
+
+        // Only official ideas from January 2027 onward.
+        // December 2026 test ideas are excluded.
+
+        if (
+          month < LAUNCH_MONTH ||
+          month >= currentMonth
+        ) {
+          return;
+        }
+
+        if (!archiveGroups[month]) {
+          archiveGroups[month] = [];
+        }
+
+        archiveGroups[month].push(item);
+
+      });
+
+      const months = Object.keys(
+        archiveGroups
+      ).sort().reverse();
+
+      if (!months.length) {
+
+        const empty =
+          document.createElement("div");
+
+        empty.className = "archive-empty";
+
+        empty.textContent =
+          "No archived months yet. The first archive will appear after January 2027.";
+
+        archiveList.appendChild(empty);
+
+        return;
+      }
+
+      months.forEach(month => {
+
+        const items =
+          sortNewestFirst(archiveGroups[month]);
+
+        const folder =
+          document.createElement("details");
+
+        folder.className = "archive-folder";
+
+        const summary =
+          document.createElement("summary");
+
+        const folderName =
+          document.createElement("span");
+
+        folderName.className = "folder-name";
+
+        folderName.textContent =
+          "📁 " + getMonthName(month);
+
+        const folderCount =
+          document.createElement("span");
+
+        folderCount.className = "folder-count";
+
+        folderCount.textContent =
+          items.length +
+          (items.length === 1
+            ? " idea"
+            : " ideas");
+
+        const arrow =
+          document.createElement("span");
+
+        arrow.className = "folder-arrow";
+        arrow.textContent = "⌄";
+        arrow.setAttribute("aria-hidden", "true");
+
+        summary.append(
+          folderName,
+          folderCount,
+          arrow
+        );
+
+        const content =
+          document.createElement("div");
+
+        content.className = "archive-content";
+
+        const noteGrid =
+          document.createElement("div");
+
+        noteGrid.className = "board";
+
+        items.forEach(item => {
+          noteGrid.appendChild(
+            createNote(item, true)
+          );
+        });
+
+        content.appendChild(noteGrid);
+
+        folder.append(
+          summary,
+          content
+        );
+
+        archiveList.appendChild(folder);
 
       });
     }
 
     /* =========================
-       LOAD ALL PUBLIC IDEAS
+       RENDER ALL
+    ========================= */
+
+    function renderAll() {
+
+      if (!loaded) return;
+
+      renderCurrentBoard();
+      renderArchive();
+    }
+
+    /* =========================
+       LOAD SUPABASE IDEAS
     ========================= */
 
     async function loadIdeas() {
 
       if (!db) {
 
-        board.replaceChildren(
-          createEmptyMessage(
-            "Connection Not Configured",
-            "The database connection is unavailable."
-          )
-        );
-
         showMessage(
-          "Unable to initialize Supabase. Check the configuration or script connection.",
+          "Supabase connection is unavailable.",
           true
         );
 
         return false;
       }
 
-      const { data, error } = await db
-        .from("council_ideas")
-        .select("id, idea, created_at")
-        .order("created_at", {
-          ascending: false
-        })
-        .order("id", {
-          ascending: false
-        })
-        .limit(100);
+      if (loading) return false;
 
-      if (error) {
+      loading = true;
+
+      try {
+
+        const collected = [];
+        let from = 0;
+
+        // Load ideas in pages, including older months.
+
+        while (true) {
+
+          const { data, error } = await db
+            .from("council_ideas")
+            .select("id, idea, created_at")
+            .order("created_at", {
+              ascending: false
+            })
+            .order("id", {
+              ascending: false
+            })
+            .range(from, from + PAGE_SIZE - 1);
+
+          if (error) {
+            throw error;
+          }
+
+          const page = data || [];
+
+          collected.push(...page);
+
+          if (page.length < PAGE_SIZE) {
+            break;
+          }
+
+          from += PAGE_SIZE;
+        }
+
+        allIdeas = collected;
+        loaded = true;
+
+        renderAll();
+
+        return true;
+
+      } catch (error) {
 
         console.error(
           "Unable to load ideas:",
           error
         );
 
-        board.replaceChildren(
-          createEmptyMessage(
-            "Unable to Load Ideas",
-            "Please try refreshing the page."
-          )
-        );
-
         showMessage(
-          "Database error: " + error.message,
+          "Database error: " +
+          (error.message || "Unknown error"),
           true
         );
 
         return false;
+
+      } finally {
+
+        loading = false;
       }
-
-      ideas = data || [];
-
-      renderBoard();
-      return true;
     }
 
     /* =========================
-       ADD A NEW IDEA
+       SUBMIT IDEA
     ========================= */
 
     form.addEventListener(
@@ -982,11 +1567,21 @@
           return;
         }
 
+        if (!hasLaunched()) {
+
+          showMessage(
+            "Idea submissions open January 1, 2027.",
+            true
+          );
+
+          return;
+        }
+
         const text = input.value.trim();
 
         if (
           text.length < 1 ||
-          text.length > 500
+          text.length > MAX_IDEA_LENGTH
         ) {
 
           showMessage(
@@ -999,15 +1594,13 @@
 
         submitting = true;
 
-        updateCounter();
-
         button.textContent = "ADDING...";
+
+        updateCounter();
 
         showMessage("");
 
         try {
-
-          /* Save the idea in Supabase */
 
           const { error } = await db
             .from("council_ideas")
@@ -1019,21 +1612,16 @@
             throw error;
           }
 
-          /* Reset the text box */
-
           input.value = "";
 
-          /* Reload the shared board */
+          showMessage(
+            "Your idea was submitted successfully!"
+          );
 
-          const loaded = await loadIdeas();
+          const refreshed =
+            await loadIdeas();
 
-          if (loaded) {
-
-            showMessage(
-              "Your idea has been added to the community board!"
-            );
-
-          } else {
+          if (!refreshed) {
 
             showMessage(
               "Your idea was saved, but the board could not be refreshed. Reload the page to see it.",
@@ -1069,10 +1657,56 @@
     );
 
     /* =========================
+       MONTHLY AUTOMATIC ROLLOVER
+    ========================= */
+
+    async function refreshMonthlyState() {
+
+      const currentMonth =
+        getCurrentMonthKey();
+
+      if (currentMonth !== displayedMonth) {
+
+        displayedMonth = currentMonth;
+
+        updateLaunchState();
+
+        if (loaded) {
+          renderAll();
+        }
+
+        await loadIdeas();
+      }
+    }
+
+    // Refresh when returning to the browser tab.
+
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+
+        if (!document.hidden) {
+          refreshMonthlyState();
+        }
+      }
+    );
+
+    // Check periodically in case the month changes
+    // while the website remains open.
+
+    setInterval(
+      refreshMonthlyState,
+      60000
+    );
+
+    /* =========================
        INITIALIZE
     ========================= */
 
-    updateCounter();
+    displayedMonth =
+      getCurrentMonthKey();
+
+    updateLaunchState();
     loadIdeas();
 
   </script>
