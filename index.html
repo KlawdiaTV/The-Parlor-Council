@@ -3,34 +3,28 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c14">
-
-  <meta name="description"
-    content="The Parlor Council — community ideas, voting, challenges and decisions with KlawdiaTV.">
-
+  <meta name="description" content="The Parlor Council — community ideas, voting, challenges and decisions with KlawdiaTV.">
   <title>The Parlor Council | KlawdiaTV</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #0c0c14;
       --surface: #151625;
-      --surface-2: #1a2340;
       --purple: #a755f7;
-      --purple-light: #c48cff;
+      --light: #c48cff;
       --text: #f8f4ef;
       --muted: #b8b4c5;
       --border: rgba(248,244,239,.14);
+      --green: #a1e5b7;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -46,30 +40,20 @@
     }
 
     h1, h2, h3, .brand {
-      font-family: "Cinzel", Georgia, serif;
+      font-family: Cinzel, Georgia, serif;
     }
 
-    a {
-      color: inherit;
-    }
-
-    button, input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
 
     button:disabled {
-      cursor: not-allowed;
       opacity: .5;
+      cursor: not-allowed;
     }
 
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible {
-      outline: 2px solid var(--purple-light);
+    :focus-visible {
+      outline: 2px solid var(--light);
       outline-offset: 3px;
     }
 
@@ -78,9 +62,7 @@
       margin: auto;
     }
 
-    .purple {
-      color: var(--purple-light);
-    }
+    .purple { color: var(--light); }
 
     /* NAVIGATION */
 
@@ -108,9 +90,7 @@
       flex-shrink: 0;
     }
 
-    .brand span {
-      color: var(--purple-light);
-    }
+    .brand span { color: var(--light); }
 
     .nav-links {
       display: flex;
@@ -124,17 +104,14 @@
       color: var(--muted);
       font-size: .79rem;
       text-decoration: none;
-      transition: color .2s;
     }
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--purple-light);
+      color: var(--light);
     }
 
-    .nav-links a.active {
-      font-weight: 700;
-    }
+    .nav-links a.active { font-weight: 700; }
 
     /* HERO */
 
@@ -154,7 +131,7 @@
       letter-spacing: .16em;
       font-size: .78rem;
       font-weight: 800;
-      color: var(--purple-light);
+      color: var(--light);
     }
 
     .hero h1 {
@@ -202,11 +179,9 @@
       text-decoration: none;
       font-weight: 700;
       font-size: .85rem;
-      transition: transform .2s, background .2s;
     }
 
     .button:hover:not(:disabled) {
-      transform: translateY(-2px);
       background: rgba(167,85,247,.15);
     }
 
@@ -216,15 +191,13 @@
     }
 
     .button-primary:hover:not(:disabled) {
-      background: var(--purple-light);
+      background: var(--light);
       color: var(--bg);
     }
 
     /* SECTIONS */
 
-    .section {
-      padding: 85px 0;
-    }
+    .section { padding: 85px 0; }
 
     .section-alt {
       background: rgba(255,255,255,.015);
@@ -248,14 +221,11 @@
       margin: 0;
     }
 
-    /* CARDS */
+    /* INFORMATION CARDS */
 
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(
-        3,
-        minmax(0, 1fr)
-      );
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -268,7 +238,7 @@
     }
 
     .card-number {
-      color: var(--purple-light);
+      color: var(--light);
       font-size: .76rem;
       font-weight: 800;
       letter-spacing: .1em;
@@ -304,7 +274,7 @@
     }
 
     .empty-state h3 {
-      color: var(--purple-light);
+      color: var(--light);
       margin: 0 0 14px;
       font-size: 1.2rem;
     }
@@ -316,7 +286,7 @@
       font-size: .9rem;
     }
 
-    /* HOW THE COUNCIL WORKS */
+    /* PROCESS */
 
     .steps {
       max-width: 850px;
@@ -336,10 +306,10 @@
     }
 
     .step-number {
-      font-family: "Cinzel", Georgia, serif;
+      font-family: Cinzel, Georgia, serif;
       font-size: 1.4rem;
       font-weight: 700;
-      color: var(--purple-light);
+      color: var(--light);
     }
 
     .step h3 {
@@ -353,7 +323,7 @@
       font-size: .88rem;
     }
 
-    /* LIVE VOTING */
+    /* PUBLIC VOTING */
 
     .poll-list {
       max-width: 850px;
@@ -373,22 +343,24 @@
       display: inline-block;
       font-size: .73rem;
       font-weight: 800;
-      letter-spacing: .08em;
+      letter-spacing: .06em;
       padding: 6px 13px;
       border-radius: 999px;
-      color: var(--purple-light);
+      color: var(--light);
       background: rgba(167,85,247,.12);
     }
 
     .poll-card h3 {
       font-size: 1.25rem;
       margin: 18px 0 10px;
+      overflow-wrap: anywhere;
     }
 
     .poll-description {
       color: var(--muted);
       font-size: .9rem;
       margin: 0 0 20px;
+      overflow-wrap: anywhere;
     }
 
     .poll-deadline {
@@ -411,16 +383,12 @@
       background: var(--bg);
       border-radius: 15px;
       cursor: pointer;
-      transition: border-color .2s;
     }
 
-    .vote-option:hover {
-      border-color: var(--purple-light);
-    }
-
+    .vote-option:hover,
     .vote-option:has(input:checked) {
       border-color: var(--purple);
-      background: rgba(167,85,247,.1);
+      background: rgba(167,85,247,.08);
     }
 
     .vote-option input {
@@ -433,14 +401,13 @@
       min-width: 0;
       overflow-wrap: anywhere;
       font-size: .9rem;
-      line-height: 1.6;
     }
 
     .vote-option-number {
       display: block;
       font-size: .78rem;
       font-weight: 800;
-      color: var(--purple-light);
+      color: var(--light);
       margin-bottom: 6px;
     }
 
@@ -453,13 +420,10 @@
       min-height: 20px;
       margin-top: 17px;
       font-size: .88rem;
-      color: var(--purple-light);
-      overflow-wrap: anywhere;
+      color: var(--light);
     }
 
-    .vote-message.error {
-      color: #ffb6b6;
-    }
+    .vote-message.error { color: #ffb6b6; }
 
     .privacy-note {
       color: var(--muted);
@@ -467,17 +431,153 @@
       margin-top: 18px;
     }
 
-    /* FINAL INVITATION */
+    /* COUNCIL HISTORY */
+
+    .history-list {
+      max-width: 850px;
+      margin: auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    .history-card {
+      background: var(--surface);
+      border: 1px solid rgba(196,140,255,.28);
+      border-radius: 22px;
+      padding: 30px;
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .history-date {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .history-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(196,140,255,.13);
+      color: var(--light);
+      font-size: .73rem;
+      font-weight: 800;
+    }
+
+    .history-status.completed {
+      background: rgba(161,229,183,.12);
+      color: var(--green);
+    }
+
+    .history-status.cancelled {
+      background: rgba(255,180,180,.1);
+      color: #ffb9b9;
+    }
+
+    .history-card h3 {
+      margin: 10px 0 12px;
+      font-size: 1.3rem;
+      overflow-wrap: anywhere;
+    }
+
+    .history-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 22px 0;
+    }
+
+    .history-kicker {
+      color: var(--light);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .winner-box {
+      background: rgba(167,85,247,.06);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .winner-name {
+      font-weight: 700;
+      font-size: .95rem;
+      overflow-wrap: anywhere;
+    }
+
+    .winner-number {
+      color: var(--light);
+      font-size: .78rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .winner-count {
+      color: var(--muted);
+      font-size: .82rem;
+      margin: 11px 0 8px;
+    }
+
+    .result-track {
+      height: 9px;
+      background: #302b42;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .result-fill {
+      height: 100%;
+      background: var(--purple);
+      border-radius: inherit;
+    }
+
+    .history-total,
+    .history-note {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-top: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .history-note {
+      white-space: pre-wrap;
+    }
+
+    .history-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .history-actions .button {
+      padding: 10px 18px;
+      min-height: 40px;
+      font-size: .78rem;
+    }
+
+    /* CLOSING */
 
     .closing {
       text-align: center;
       padding: 90px 0;
-      background:
-        radial-gradient(
-          ellipse at center,
-          rgba(127,9,194,.2),
-          transparent 65%
-        );
+      background: radial-gradient(
+        ellipse at center,
+        rgba(127,9,194,.2),
+        transparent 65%
+      );
     }
 
     .closing h2 {
@@ -503,104 +603,68 @@
     }
 
     footer a {
-      color: var(--purple-light);
+      color: var(--light);
       text-decoration: none;
     }
 
     /* RESPONSIVE */
 
-    @media (max-width: 1000px) {
+    @media (max-width:1000px) {
       .nav {
         flex-direction: column;
         padding: 16px 0;
       }
 
-      .nav-links {
-        justify-content: center;
-      }
+      .nav-links { justify-content: center; }
     }
 
-    @media (max-width: 750px) {
-      .card-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 75px 0;
-      }
-
-      .section {
-        padding: 60px 0;
-      }
+    @media (max-width:750px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .hero { padding: 75px 0; }
+      .section { padding: 60px 0; }
     }
 
-    @media (max-width: 550px) {
-      .container {
-        width: calc(100% - 28px);
-      }
-
-      .nav-links {
-        gap: 10px 15px;
-      }
-
-      .nav-links a {
-        font-size: .78rem;
-      }
+    @media (max-width:550px) {
+      .container { width: calc(100% - 28px); }
+      .nav-links { gap: 10px 15px; }
+      .nav-links a { font-size: .78rem; }
 
       .empty-state,
-      .poll-card {
-        padding: 22px;
-      }
+      .poll-card,
+      .history-card { padding: 22px; }
 
       .step {
         grid-template-columns: 40px 1fr;
         padding: 18px;
       }
 
-      .vote-option {
-        padding: 15px;
-      }
+      .vote-option { padding: 15px; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .button,
-      .vote-option {
-        transition: none;
-      }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 
-  <!-- SUPABASE -->
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- CLOUDFLARE TURNSTILE -->
-
   <script
-    src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onParlorTurnstileReady"
     defer>
   </script>
 </head>
 
 <body>
-
   <!-- NAVIGATION -->
 
   <header>
-    <nav class="container nav"
-         aria-label="Main navigation">
-
+    <nav class="container nav">
       <a class="brand"
          href="https://klawdiatv.github.io/The-Parlor/">
         THE <span>PARLOR</span>
       </a>
 
       <div class="nav-links">
-
         <a href="https://klawdiatv.github.io/Events/">
           Events Main Page
         </a>
@@ -626,18 +690,15 @@
         <a href="https://klawdiatv.github.io/The-Parlor/">
           Main Website
         </a>
-
       </div>
     </nav>
   </header>
 
   <main>
-
     <!-- HERO -->
 
     <section class="hero">
       <div class="container">
-
         <div class="eyebrow">
           03 / COMMUNITY DECISIONS
         </div>
@@ -660,7 +721,6 @@
         </p>
 
         <div class="button-row">
-
           <a class="button button-primary"
              href="#votes">
             Open Votes
@@ -670,16 +730,14 @@
              href="Suggest-an-Idea/">
             Suggest an Idea
           </a>
-
         </div>
       </div>
     </section>
 
-    <!-- ABOUT THE COUNCIL -->
+    <!-- 01 / ABOUT -->
 
     <section class="section" id="about">
       <div class="container">
-
         <div class="section-heading">
           <div class="eyebrow">
             01 / YOUR VOICE MATTERS
@@ -697,12 +755,8 @@
         </div>
 
         <div class="card-grid">
-
           <article class="card">
-            <div class="card-number">
-              01 / SUGGEST
-            </div>
-
+            <div class="card-number">01 / SUGGEST</div>
             <h3>Bring Your Ideas</h3>
 
             <p>
@@ -714,10 +768,7 @@
           </article>
 
           <article class="card">
-            <div class="card-number">
-              02 / DECIDE
-            </div>
-
+            <div class="card-number">02 / DECIDE</div>
             <h3>Help Choose</h3>
 
             <p>
@@ -730,10 +781,7 @@
           </article>
 
           <article class="card">
-            <div class="card-number">
-              03 / EXPERIENCE
-            </div>
-
+            <div class="card-number">03 / EXPERIENCE</div>
             <h3>Watch It Happen</h3>
 
             <p>
@@ -745,16 +793,14 @@
               chat more power is a great idea.
             </p>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- OPEN VOTES -->
+    <!-- 02 / OPEN VOTES -->
 
     <section class="section section-alt" id="votes">
       <div class="container">
-
         <div class="section-heading">
           <div class="eyebrow">
             02 / CURRENT DECISIONS
@@ -765,8 +811,8 @@
           </h2>
 
           <p>
-            The decisions currently
-            waiting for the community.
+            The decisions currently waiting
+            for the community.
             Choose one idea per poll.
             No login required.
           </p>
@@ -775,27 +821,20 @@
         <div id="pollList"
              class="poll-list"
              aria-live="polite">
-
           <div class="empty-state">
-            <span class="empty-symbol"
-                  aria-hidden="true">🗳️</span>
+            <span class="empty-symbol">🗳️</span>
             <h3>Checking for Active Votes...</h3>
-            <p>
-              Loading The Parlor Council polls.
-            </p>
+            <p>Loading Council polls.</p>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
+    <!-- 03 / HOW IT WORKS -->
 
     <section class="section" id="how-it-works">
       <div class="container">
-
         <div class="section-heading">
-
           <div class="eyebrow">
             03 / THE PROCESS
           </div>
@@ -809,11 +848,9 @@
             A simple way to turn community
             suggestions into actual events.
           </p>
-
         </div>
 
         <div class="steps">
-
           <div class="step">
             <div class="step-number">01</div>
 
@@ -867,16 +904,14 @@
               </p>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- COUNCIL DECISIONS -->
+    <!-- 04 / COUNCIL DECISIONS & HISTORY -->
 
-    <section class="section" id="decisions">
+    <section class="section section-alt" id="decisions">
       <div class="container">
-
         <div class="section-heading">
           <div class="eyebrow">
             04 / COUNCIL HISTORY
@@ -888,33 +923,27 @@
           </h2>
 
           <p>
-            A record of the ideas and activities
-            chosen by the community.
+            You voted. I questioned your judgment.
+            Here's what happened.
           </p>
         </div>
 
-        <div class="empty-state">
-
-          <span class="empty-symbol"
-                aria-hidden="true">📜</span>
-
-          <h3>Our First Decision Awaits</h3>
-
-          <p>
-            When the Council starts making decisions,
-            we'll keep a record of the results here.
-            Future chaos deserves proper documentation.
-          </p>
-
+        <div id="historyList"
+             class="history-list"
+             aria-live="polite">
+          <div class="empty-state">
+            <span class="empty-symbol">📜</span>
+            <h3>Loading Council History...</h3>
+            <p>Checking previous Council decisions.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FINAL INVITATION -->
+    <!-- CLOSING -->
 
     <section class="closing">
       <div class="container">
-
         <div class="eyebrow">
           THE PARLOR COUNCIL
         </div>
@@ -933,7 +962,6 @@
         </p>
 
         <div class="button-row">
-
           <a class="button button-primary"
              href="https://discord.gg/GVma5WS5bu"
              target="_blank"
@@ -945,27 +973,20 @@
              href="https://klawdiatv.github.io/Events/">
             Explore Other Events
           </a>
-
         </div>
-
       </div>
     </section>
-
   </main>
-
-  <!-- FOOTER -->
 
   <footer>
     <div class="container">
-
       <p>
         &copy; <span id="year"></span>
         The Parlor · KlawdiaTV
       </p>
 
       <p>
-        Made with coffee,
-        community decisions,
+        Made with coffee, community decisions,
         and questionable consequences.
       </p>
 
@@ -974,30 +995,25 @@
           Back to All Events
         </a>
       </p>
-
     </div>
   </footer>
 
-  <!-- VOTING JAVASCRIPT -->
-
   <script>
-
-    /* SUPABASE CONFIGURATION */
+    // ========================================
+    // SUPABASE CONFIGURATION
+    // ========================================
 
     const SUPABASE_URL =
       "https://smuffthpcduletehvmis.supabase.co";
 
+    // This is the public publishable key,
+    // never a service-role key.
+
     const SUPABASE_KEY =
       "sb_publishable_px25_MjF01LvE8L-eqOG6Q_7iVFnv_2";
 
-    /*
-      IMPORTANT:
-
-      Replace YOUR_TURNSTILE_SITE_KEY with your
-      public Cloudflare Turnstile Site Key.
-
-      Never place the Turnstile Secret Key here.
-    */
+    // Keep your existing public Cloudflare Site Key.
+    // Replace the placeholder below with it.
 
     const TURNSTILE_SITE_KEY =
       "0x4AAAAAAG6RG6N7qpLFlqT0";
@@ -1014,12 +1030,34 @@
     const pollList =
       document.getElementById("pollList");
 
-    let polls = [];
+    const historyList =
+      document.getElementById("historyList");
 
     const turnstileWidgets = new Map();
     const turnstileTokens = new Map();
 
-    function formatIdeaId(id) {
+    let polls = [];
+    let pollLoading = false;
+
+    // ========================================
+    // HELPERS
+    // ========================================
+
+    function el(tag, className = "", value) {
+      const node = document.createElement(tag);
+
+      if (className) {
+        node.className = className;
+      }
+
+      if (value !== undefined) {
+        node.textContent = value;
+      }
+
+      return node;
+    }
+
+    function ideaLabel(id) {
       return "IDEA #" +
         String(id).padStart(3, "0");
     }
@@ -1035,92 +1073,97 @@
       ).format(new Date(value));
     }
 
-    function createElement(tag, className, text) {
-      const element =
-        document.createElement(tag);
+    function showEmpty(
+      container,
+      title,
+      description,
+      symbol = "📜"
+    ) {
+      container.replaceChildren();
 
-      if (className) {
-        element.className = className;
-      }
-
-      if (text !== undefined) {
-        element.textContent = text;
-      }
-
-      return element;
-    }
-
-    function showEmpty(title, description) {
-      pollList.replaceChildren();
-
-      const box =
-        createElement("div", "empty-state");
-
-      const icon =
-        createElement(
-          "span",
-          "empty-symbol",
-          "🗳️"
-        );
-
-      icon.setAttribute(
-        "aria-hidden",
-        "true"
-      );
-
-      const heading =
-        createElement("h3", "", title);
-
-      const paragraph =
-        createElement("p", "", description);
+      const box = el("div", "empty-state");
 
       box.append(
-        icon,
-        heading,
-        paragraph
+        el("span", "empty-symbol", symbol),
+        el("h3", "", title),
+        el("p", "", description)
       );
 
-      pollList.appendChild(box);
+      container.appendChild(box);
     }
 
-    /*
-      PERSISTENT ANONYMOUS BROWSER ID
-
-      This is a duplicate-vote deterrent,
-      not proof of a unique human identity.
-    */
-
-    function getBrowserId() {
-      const storageKey =
-        "parlor_council_browser_id";
+    function safeVideoURL(value) {
+      if (!value) return null;
 
       try {
-        let id =
-          localStorage.getItem(storageKey);
+        const url = new URL(value);
+
+        if (url.protocol !== "https:") {
+          return null;
+        }
+
+        const hostname = url.hostname.toLowerCase();
+
+        const approvedHosts = [
+          "twitch.tv",
+          "www.twitch.tv",
+          "youtube.com",
+          "www.youtube.com",
+          "youtu.be",
+          "m.youtube.com"
+        ];
+
+        return approvedHosts.includes(hostname)
+          ? url.href
+          : null;
+
+      } catch {
+        return null;
+      }
+    }
+
+    // ========================================
+    // BROWSER IDENTIFIER
+    // ========================================
+
+    function getBrowserId() {
+      const key = "parlor_council_browser_id";
+
+      try {
+        let id = localStorage.getItem(key);
 
         if (!id) {
           id = crypto.randomUUID();
-
-          localStorage.setItem(
-            storageKey,
-            id
-          );
+          localStorage.setItem(key, id);
         }
 
         return id;
+
       } catch {
         throw new Error(
-          "Browser storage is required for anonymous voting."
+          "Browser storage is required for voting."
         );
       }
     }
 
-    /*
-      TURNSTILE
+    // ========================================
+    // TURNSTILE
+    // ========================================
 
-      Widgets are created only when the
-      corresponding poll is displayed.
-    */
+    function clearTurnstileWidgets() {
+      if (window.turnstile) {
+        for (const widgetId of turnstileWidgets.values()) {
+          try {
+            window.turnstile.remove(widgetId);
+          } catch (error) {
+            console.warn("Turnstile cleanup:", error);
+          }
+        }
+      }
+
+      turnstileWidgets.clear();
+      turnstileTokens.clear();
+    }
 
     function renderTurnstile(pollId) {
       if (
@@ -1131,12 +1174,9 @@
       }
 
       if (
-        typeof window.turnstile === "undefined"
+        !window.turnstile ||
+        turnstileWidgets.has(pollId)
       ) {
-        return;
-      }
-
-      if (turnstileWidgets.has(pollId)) {
         return;
       }
 
@@ -1147,41 +1187,48 @@
 
       if (!container) return;
 
-      const widgetId =
-        window.turnstile.render(
-          container,
-          {
-            sitekey: TURNSTILE_SITE_KEY,
-            theme: "dark",
+      const widgetId = window.turnstile.render(
+        container,
+        {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: "dark",
 
-            callback: token => {
-              turnstileTokens.set(
-                pollId,
-                token
-              );
-            },
+          callback(token) {
+            turnstileTokens.set(pollId, token);
+          },
 
-            "expired-callback": () => {
-              turnstileTokens.delete(pollId);
-            },
+          "expired-callback"() {
+            turnstileTokens.delete(pollId);
+          },
 
-            "error-callback": () => {
-              turnstileTokens.delete(pollId);
-            }
+          "error-callback"() {
+            turnstileTokens.delete(pollId);
           }
-        );
-
-      turnstileWidgets.set(
-        pollId,
-        widgetId
+        }
       );
+
+      turnstileWidgets.set(pollId, widgetId);
     }
+
+    function initializeTurnstile() {
+      for (const poll of polls) {
+        if (
+          Date.parse(poll.starts_at) <= Date.now() &&
+          Date.parse(poll.ends_at) > Date.now()
+        ) {
+          renderTurnstile(poll.id);
+        }
+      }
+    }
+
+    window.onParlorTurnstileReady = function() {
+      initializeTurnstile();
+    };
 
     function resetTurnstile(pollId) {
       turnstileTokens.delete(pollId);
 
-      const widgetId =
-        turnstileWidgets.get(pollId);
+      const widgetId = turnstileWidgets.get(pollId);
 
       if (
         widgetId !== undefined &&
@@ -1191,70 +1238,63 @@
       }
     }
 
-    function initializeTurnstile() {
-      for (const poll of polls) {
-        renderTurnstile(poll.id);
-      }
-    }
-
-    /* FETCH PUBLISHED POLLS */
+    // ========================================
+    // LOAD OPEN AND SCHEDULED POLLS
+    // ========================================
 
     async function loadPolls() {
+      if (pollLoading) return;
+
+      pollLoading = true;
+
       try {
         const { data, error } = await db
           .from("council_polls")
           .select(
-            "id, title, description, starts_at, ends_at, published"
+            "id,title,description,starts_at,ends_at,published"
           )
           .eq("published", true)
-          .order(
-            "starts_at",
-            { ascending: true }
-          );
+          .order("starts_at", {
+            ascending: true
+          });
 
         if (error) throw error;
 
         const now = Date.now();
 
-        // Show only polls that have not ended.
-        const visiblePolls = (data || [])
-          .filter(poll => {
-            return (
-              Date.parse(poll.ends_at) > now
-            );
-          });
+        const visible = (data || []).filter(
+          poll => Date.parse(poll.ends_at) > now
+        );
 
-        if (!visiblePolls.length) {
+        if (!visible.length) {
+          clearTurnstileWidgets();
+          polls = [];
+
           showEmpty(
+            pollList,
             "No Active Votes Yet",
-            "The Council has no open votes right now. When we have something for the community to decide, the details will appear here."
+            "The Council has no open votes right now. When we have something for the community to decide, the details will appear here.",
+            "🗳️"
           );
+
           return;
         }
 
-        const pollIds =
-          visiblePolls.map(poll => poll.id);
+        const pollIds = visible.map(p => p.id);
 
         const optionResult = await db
           .from("council_poll_options")
-          .select(
-            "id, poll_id, idea_id"
-          )
+          .select("id,poll_id,idea_id")
           .in("poll_id", pollIds);
 
         if (optionResult.error) {
           throw optionResult.error;
         }
 
-        const options =
-          optionResult.data || [];
+        const options = optionResult.data || [];
 
         const ideaIds = [
-          ...new Set(
-            options.map(
-              option => option.idea_id
-            )
-          )
+          ...new Set(options.map(o => o.idea_id))
         ];
 
         let ideas = [];
@@ -1262,7 +1302,7 @@
         if (ideaIds.length) {
           const ideaResult = await db
             .from("council_ideas")
-            .select("id, idea")
+            .select("id,idea")
             .in("id", ideaIds);
 
           if (ideaResult.error) {
@@ -1273,27 +1313,23 @@
         }
 
         const ideaMap = new Map(
-          ideas.map(item => [
-            item.id,
-            item.idea
-          ])
+          ideas.map(i => [i.id, i.idea])
         );
 
-        polls = visiblePolls.map(poll => ({
-          ...poll,
+        const nextPolls = visible.map(p => ({
+          ...p,
           options: options
-            .filter(
-              option =>
-                option.poll_id === poll.id
-            )
-            .map(option => ({
-              ...option,
+            .filter(o => o.poll_id === p.id)
+            .map(o => ({
+              ...o,
               ideaText:
-                ideaMap.get(option.idea_id) ||
+                ideaMap.get(o.idea_id) ||
                 "Idea unavailable"
             }))
         }));
 
+        clearTurnstileWidgets();
+        polls = nextPolls;
         renderPolls();
 
       } catch (error) {
@@ -1303,13 +1339,16 @@
         );
 
         showEmpty(
+          pollList,
           "Unable to Load Votes",
-          "Please refresh the page to try again."
+          "Please refresh the page to try again.",
+          "⚠️"
         );
+
+      } finally {
+        pollLoading = false;
       }
     }
-
-    /* DISPLAY POLLS */
 
     function renderPolls() {
       pollList.replaceChildren();
@@ -1320,57 +1359,38 @@
         const started =
           Date.parse(poll.starts_at) <= now;
 
-        const card =
-          createElement(
-            "article",
-            "poll-card"
-          );
+        const card = el("article", "poll-card");
 
-        const status =
-          createElement(
+        card.append(
+          el(
             "span",
             "poll-status",
-            started
-              ? "VOTING OPEN"
-              : "COMING SOON"
-          );
-
-        const title =
-          createElement(
-            "h3",
-            "",
-            poll.title
-          );
-
-        const description =
-          createElement(
+            started ? "VOTING OPEN" : "COMING SOON"
+          ),
+          el("h3", "", poll.title),
+          el(
             "p",
             "poll-description",
             poll.description ||
-            "Choose the idea you want the community to try next."
-          );
-
-        const deadline =
-          createElement(
+            "Choose the idea you want us to try next."
+          ),
+          el(
             "p",
             "poll-deadline",
-            started
-              ? "Voting closes: " +
-                formatDate(poll.ends_at)
-              : "Voting opens: " +
-                formatDate(poll.starts_at)
-          );
-
-        card.append(
-          status,
-          title,
-          description,
-          deadline
+            (started
+              ? "Voting closes: "
+              : "Voting opens: ") +
+            formatDate(
+              started
+                ? poll.ends_at
+                : poll.starts_at
+            )
+          )
         );
 
         if (!started) {
           card.appendChild(
-            createElement(
+            el(
               "p",
               "poll-description",
               "This poll is scheduled. Voting will open automatically at the announced time."
@@ -1381,24 +1401,13 @@
           continue;
         }
 
-        const form =
-          document.createElement("form");
-
-        const choices =
-          createElement(
-            "div",
-            "vote-options"
-          );
+        const form = document.createElement("form");
+        const choices = el("div", "vote-options");
 
         for (const option of poll.options) {
-          const label =
-            createElement(
-              "label",
-              "vote-option"
-            );
+          const label = el("label", "vote-option");
 
-          const radio =
-            document.createElement("input");
+          const radio = document.createElement("input");
 
           radio.type = "radio";
           radio.name = "poll-" + poll.id;
@@ -1406,93 +1415,61 @@
           radio.required = true;
 
           const content =
-            createElement(
-              "span",
-              "vote-option-content"
-            );
-
-          const number =
-            createElement(
-              "span",
-              "vote-option-number",
-              formatIdeaId(option.idea_id)
-            );
-
-          const ideaText =
-            createElement(
-              "span",
-              "",
-              option.ideaText
-            );
+            el("span", "vote-option-content");
 
           content.append(
-            number,
-            ideaText
+            el(
+              "span",
+              "vote-option-number",
+              ideaLabel(option.idea_id)
+            ),
+            el("span", "", option.ideaText)
           );
 
-          label.append(
-            radio,
-            content
-          );
-
+          label.append(radio, content);
           choices.appendChild(label);
         }
 
         const verification =
-          createElement(
-            "div",
-            "verification-box"
-          );
+          el("div", "verification-box");
 
         verification.id =
           "turnstile-" + poll.id;
 
-        const submit =
-          createElement(
-            "button",
-            "button button-primary",
-            "Cast My Vote"
-          );
-
-        submit.type = "submit";
-
-        const message =
-          createElement(
-            "div",
-            "vote-message"
-          );
-
-        message.setAttribute(
-          "role",
-          "status"
+        const button = el(
+          "button",
+          "button button-primary",
+          "Cast My Vote"
         );
 
-        const privacy =
-          createElement(
-            "p",
-            "privacy-note",
-            "No login required. Voting uses a browser identifier, network-based abuse checks and Cloudflare Turnstile. These checks reduce repeat voting but cannot guarantee one vote per person."
-          );
+        button.type = "submit";
+
+        const feedback = el("div", "vote-message");
+        feedback.setAttribute("role", "status");
+
+        const privacy = el(
+          "p",
+          "privacy-note",
+          "No login required. Browser identifiers, network limits, and Cloudflare verification reduce repeat voting but cannot guarantee one vote per person."
+        );
 
         form.append(
           choices,
           verification,
-          submit,
-          message,
+          button,
+          feedback,
           privacy
         );
 
         form.addEventListener(
           "submit",
-          event => {
-            castVote(
-              event,
-              poll,
-              form,
-              submit,
-              message
-            );
-          }
+          event => castVote(
+            event,
+            poll,
+            form,
+            button,
+            feedback
+          )
         );
 
         card.appendChild(form);
@@ -1502,26 +1479,28 @@
       initializeTurnstile();
     }
 
-    /* SUBMIT VOTE */
+    // ========================================
+    // CAST A VOTE
+    // ========================================
 
     async function castVote(
       event,
       poll,
       form,
       button,
-      message
+      feedback
     ) {
       event.preventDefault();
 
-      message.className = "vote-message";
-      message.textContent = "";
+      feedback.className = "vote-message";
+      feedback.textContent = "";
 
       const selected = form.querySelector(
         'input[type="radio"]:checked'
       );
 
       if (!selected) {
-        message.textContent =
+        feedback.textContent =
           "Please select an idea.";
         return;
       }
@@ -1532,7 +1511,7 @@
         now < Date.parse(poll.starts_at) ||
         now >= Date.parse(poll.ends_at)
       ) {
-        message.textContent =
+        feedback.textContent =
           "Voting is not currently open.";
         return;
       }
@@ -1541,8 +1520,8 @@
         TURNSTILE_SITE_KEY ===
         "YOUR_TURNSTILE_SITE_KEY"
       ) {
-        message.textContent =
-          "Voting verification is not configured yet.";
+        feedback.textContent =
+          "Voting verification is not configured.";
         return;
       }
 
@@ -1550,7 +1529,7 @@
         turnstileTokens.get(poll.id);
 
       if (!token) {
-        message.textContent =
+        feedback.textContent =
           "Complete the security verification before voting.";
         return;
       }
@@ -1559,8 +1538,6 @@
       button.textContent = "SUBMITTING...";
 
       try {
-        const browserId = getBrowserId();
-
         const response = await fetch(
           VOTING_ENDPOINT,
           {
@@ -1572,17 +1549,14 @@
 
             body: JSON.stringify({
               pollId: poll.id,
-              optionId: Number(
-                selected.value
-              ),
-              browserId,
+              optionId: Number(selected.value),
+              browserId: getBrowserId(),
               turnstileToken: token
             })
           }
         );
 
-        const result =
-          await response.json();
+        const result = await response.json();
 
         if (!response.ok) {
           throw new Error(
@@ -1591,7 +1565,7 @@
           );
         }
 
-        message.textContent =
+        feedback.textContent =
           result.message ||
           "Your vote has been recorded!";
 
@@ -1602,52 +1576,296 @@
         });
 
         resetTurnstile(poll.id);
-
-        button.textContent =
-          "VOTE RECORDED";
+        button.textContent = "VOTE RECORDED";
 
       } catch (error) {
-        console.error(
-          "Voting failed:",
-          error
-        );
-
-        message.className =
-          "vote-message error";
-
-        message.textContent =
+        feedback.className = "vote-message error";
+        feedback.textContent =
           error.message ||
           "Unable to submit your vote.";
 
         resetTurnstile(poll.id);
-
         button.disabled = false;
-        button.textContent =
-          "Cast My Vote";
+        button.textContent = "Cast My Vote";
       }
     }
 
-    /* INITIALIZE */
+    // ========================================
+    // COUNCIL DECISIONS & HISTORY
+    // ========================================
 
-    document.getElementById(
-      "year"
-    ).textContent =
+    const STATUS_LABELS = {
+      planned: "Planned",
+      in_progress: "In Progress",
+      completed: "Completed",
+      cancelled: "Cancelled"
+    };
+
+    async function loadHistory() {
+      try {
+        const { data, error } = await db.rpc(
+          "council_public_history"
+        );
+
+        if (error) throw error;
+
+        const rows = data || [];
+
+        if (!rows.length) {
+          showEmpty(
+            historyList,
+            "Our First Decision Awaits",
+            "When the Council starts making decisions, we'll keep a record of the results here. Future chaos deserves proper documentation."
+          );
+
+          return;
+        }
+
+        const grouped = new Map();
+
+        for (const row of rows) {
+          if (!grouped.has(row.poll_id)) {
+            grouped.set(row.poll_id, []);
+          }
+
+          grouped.get(row.poll_id).push(row);
+        }
+
+        historyList.replaceChildren();
+
+        for (const entries of grouped.values()) {
+          historyList.appendChild(
+            buildHistoryCard(entries)
+          );
+        }
+
+      } catch (error) {
+        console.error(
+          "Unable to load Council history:",
+          error
+        );
+
+        showEmpty(
+          historyList,
+          "History Unavailable",
+          "We couldn't load previous Council decisions. Please refresh the page.",
+          "⚠️"
+        );
+      }
+    }
+
+    function buildHistoryCard(entries) {
+      const first = entries[0];
+
+      const total = Number(
+        first.total_votes || 0
+      );
+
+      const highest = Math.max(
+        0,
+        ...entries.map(
+          row => Number(row.vote_count || 0)
+        )
+      );
+
+      const winners = total > 0
+        ? entries.filter(
+            row =>
+              Number(row.vote_count || 0) === highest
+          )
+        : [];
+
+      const status = [
+        "planned",
+        "in_progress",
+        "completed",
+        "cancelled"
+      ].includes(first.decision_status)
+        ? first.decision_status
+        : "planned";
+
+      const card = el("article", "history-card");
+      const top = el("div", "history-top");
+
+      const dateText =
+        "POLL #" +
+        String(first.poll_id).padStart(3, "0") +
+        " · " +
+        formatDate(first.poll_ended_at);
+
+      top.append(
+        el("span", "history-date", dateText),
+        el(
+          "span",
+          "history-status " + status,
+          STATUS_LABELS[status]
+        )
+      );
+
+      card.append(
+        top,
+        el("h3", "", first.poll_title)
+      );
+
+      if (first.poll_description) {
+        card.appendChild(
+          el(
+            "p",
+            "poll-description",
+            first.poll_description
+          )
+        );
+      }
+
+      card.appendChild(
+        el("div", "history-divider")
+      );
+
+      card.appendChild(
+        el(
+          "p",
+          "history-kicker",
+          winners.length > 1
+            ? "Tied Winning Ideas"
+            : winners.length === 1
+              ? "Community's Choice"
+              : "Poll Result"
+        )
+      );
+
+      if (!winners.length) {
+        card.appendChild(
+          el(
+            "p",
+            "poll-description",
+            "No votes were received, so no winner was selected."
+          )
+        );
+      }
+
+      for (const winner of winners) {
+        const votes = Number(
+          winner.vote_count || 0
+        );
+
+        const pct = total > 0
+          ? votes / total * 100
+          : 0;
+
+        const box = el("div", "winner-box");
+
+        box.append(
+          el(
+            "div",
+            "winner-number",
+            ideaLabel(winner.idea_id)
+          ),
+          el(
+            "div",
+            "winner-name",
+            winner.idea_text
+          ),
+          el(
+            "div",
+            "winner-count",
+            votes +
+            " of " +
+            total +
+            " votes · " +
+            pct.toFixed(1) +
+            "%"
+          )
+        );
+
+        const track = el("div", "result-track");
+        const fill = el("div", "result-fill");
+
+        fill.style.width = pct + "%";
+        track.appendChild(fill);
+        box.appendChild(track);
+
+        card.appendChild(box);
+      }
+
+      card.appendChild(
+        el(
+          "p",
+          "history-total",
+          total +
+          (total === 1
+            ? " total vote"
+            : " total votes")
+        )
+      );
+
+      if (first.decision_update) {
+        card.appendChild(
+          el("div", "history-divider")
+        );
+
+        card.appendChild(
+          el(
+            "p",
+            "history-kicker",
+            "What Happened Next?"
+          )
+        );
+
+        card.appendChild(
+          el(
+            "p",
+            "history-note",
+            first.decision_update
+          )
+        );
+      }
+
+      const videoURL = safeVideoURL(
+        first.decision_video_url
+      );
+
+      if (videoURL) {
+        const actions = el(
+          "div",
+          "history-actions"
+        );
+
+        const link = el(
+          "a",
+          "button button-primary",
+          "Watch the Stream / Video"
+        );
+
+        link.href = videoURL;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        actions.appendChild(link);
+        card.appendChild(actions);
+      }
+
+      return card;
+    }
+
+    // ========================================
+    // INITIALIZATION
+    // ========================================
+
+    document.getElementById("year").textContent =
       new Date().getFullYear();
 
     loadPolls();
-
-    // Refresh when returning to the page.
+    loadHistory();
 
     document.addEventListener(
       "visibilitychange",
       () => {
         if (!document.hidden) {
           loadPolls();
+          loadHistory();
         }
       }
     );
-
   </script>
-
 </body>
 </html>
